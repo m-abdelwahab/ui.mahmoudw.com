@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as DocsRouteImport } from './routes/_docs'
 import { Route as DocsIndexRouteImport } from './routes/_docs.index'
 import { Route as DocsPageRouteImport } from './routes/_docs.$page'
+import { Route as DocsFoundationsRouteImport } from './routes/_docs.foundations'
 
 const DocsRoute = DocsRouteImport.update({
   id: '/_docs',
@@ -27,27 +28,35 @@ const DocsPageRoute = DocsPageRouteImport.update({
   path: '/$page',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsFoundationsRoute = DocsFoundationsRouteImport.update({
+  id: '/foundations',
+  path: '/foundations',
+  getParentRoute: () => DocsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DocsIndexRoute
   '/$page': typeof DocsPageRoute
+  '/foundations': typeof DocsFoundationsRoute
 }
 export interface FileRoutesByTo {
   '/$page': typeof DocsPageRoute
+  '/foundations': typeof DocsFoundationsRoute
   '/': typeof DocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_docs': typeof DocsRouteWithChildren
   '/_docs/$page': typeof DocsPageRoute
+  '/_docs/foundations': typeof DocsFoundationsRoute
   '/_docs/': typeof DocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$page'
+  fullPaths: '/' | '/$page' | '/foundations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/$page' | '/'
-  id: '__root__' | '/_docs' | '/_docs/$page' | '/_docs/'
+  to: '/$page' | '/foundations' | '/'
+  id: '__root__' | '/_docs' | '/_docs/$page' | '/_docs/foundations' | '/_docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,16 +86,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsPageRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/_docs/foundations': {
+      id: '/_docs/foundations'
+      path: '/foundations'
+      fullPath: '/foundations'
+      preLoaderRoute: typeof DocsFoundationsRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
 interface DocsRouteChildren {
   DocsPageRoute: typeof DocsPageRoute
+  DocsFoundationsRoute: typeof DocsFoundationsRoute
   DocsIndexRoute: typeof DocsIndexRoute
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
   DocsPageRoute: DocsPageRoute,
+  DocsFoundationsRoute: DocsFoundationsRoute,
   DocsIndexRoute: DocsIndexRoute,
 }
 

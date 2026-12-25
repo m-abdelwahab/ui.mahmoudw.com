@@ -4,26 +4,16 @@ import { ArrowLeftIcon, ArrowRightIcon } from '#/components/icons/icon'
 
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
+import { CodeShowcase } from './CodeShowcase'
 import { getDemo } from './demos'
-import { FAMILY_IDS } from './families'
-import { ALL_PAGES, NAV_GROUPS } from './nav'
+import { ALL_PAGES } from './nav'
+import { PAGE_BY_ID, type PageSection } from './pages'
 import { REPO_COMPONENTS } from './component-inventory'
 import { pageForComponent } from './component-pages'
 import { useResolvedTheme } from './use-theme'
 import { TokenChip } from './LiveToken'
 import { installItemsForPage, REGISTRY_URL } from './install-info'
-
-const FAMILY_BY_ID: Record<string, string> = Object.fromEntries(
-  Object.entries(FAMILY_IDS).map(([name, id]) => [id, name])
-)
-
-const GROUP_FOR_FAMILY = new Map(
-  NAV_GROUPS.flatMap((group) =>
-    group.items
-      .filter((item) => item.family)
-      .map((item) => [item.family as string, group.label] as const)
-  )
-)
+import { OnThisPage } from './OnThisPage'
 
 const DESCRIPTIONS: Record<string, string> = {
   Actions: 'Actions, toggles and grouped controls.',
@@ -77,10 +67,9 @@ const TOKENS: Record<string, string[]> = {
 }
 
 function PageExports({ id }: { id: string }) {
-  const path = `/${id}`
   const byFile = new Map<string, string[]>()
   for (const entry of REPO_COMPONENTS) {
-    if (pageForComponent(entry.file) !== path) continue
+    if (pageForComponent(entry.file) !== `/${id}`) continue
     const names = byFile.get(entry.file) ?? []
     names.push(entry.name)
     byFile.set(entry.file, names)
@@ -88,7 +77,10 @@ function PageExports({ id }: { id: string }) {
   if (!byFile.size) return null
   const total = [...byFile.values()].reduce((sum, names) => sum + names.length, 0)
   return (
-    <details className="rounded-xl border-[0.5px] border-line-panel bg-panel p-3">
+    <details
+      id="module-exports"
+      className="scroll-mt-20 rounded-xl border-[0.5px] border-line-panel bg-panel p-3"
+    >
       <summary className="cursor-pointer text-xs font-semibold text-fg-1">
         Module exports <span className="font-normal text-fg-3">({total})</span>
       </summary>
@@ -118,7 +110,7 @@ function NotFound({ id }: { id: string }) {
     <div className="rounded-xl border-[0.5px] border-line-panel bg-panel p-4">
       <h2 className="text-base font-semibold text-fg-1">Page not found</h2>
       <p className="mt-1 text-xs text-fg-3">
-        “{id}” is not a design system page. Try one of these:
+        “{id}” is not a docs page. Try one of these:
       </p>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {ALL_PAGES.map((page) => (
@@ -135,23 +127,20 @@ function NotFound({ id }: { id: string }) {
   )
 }
 
+function SectionDemo({ section }: { section: PageSection }) {
+  if (section.id === 'code-block') return <CodeShowcase />
+  const Demo = section.demo ? getDemo(section.demo) : undefined
+  return Demo ? <Demo /> : <Button size="xs">No demo file for {section.title}</Button>
+}
+
 export function FamilyPage({ id }: { id: string }) {
-  const name = FAMILY_BY_ID[id]
-  const demo = getDemo(id)
+  const page = PAGE_BY_ID[id]
   const navigate = useNavigate()
   const theme = useResolvedTheme()
 
-  const page = ALL_PAGES.find((item) => item.id === id)
   const index = ALL_PAGES.findIndex((item) => item.id === id)
   const prev = index > 0 ? ALL_PAGES[index - 1] : undefined
-  const next = index >= 0 ? ALL_PAGES[index + 1] : undefined
-  const group = name ? GROUP_FOR_FAMILY.get(name) ?? 'Overview' : 'Overview'
-  const description = name
-    ? DESCRIPTIONS[group] ?? `${name} under the site theme.`
-    : ''
-  const states = STATES[group] ?? ['Default']
-  const tokens = TOKENS[group] ?? ['--panel']
-  const installItems = name ? installItemsForPage(id) : []
+  const next = index >= 0 && index < ALL_PAGES.length - 1 ? ALL_PAGES[index + 1] : undefined
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -177,21 +166,59 @@ export function FamilyPage({ id }: { id: string }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [navigate, prev, next])
 
-  if (!name || !page) return <NotFound id={id} />
-  const Demo = demo
+  if (!page) return <NotFound id={id} />
+
+  const installItems = installItemsForPage(id)
+  const states = STATES[page.category] ?? ['Default']
+  const tokens = TOKENS[page.category] ?? ['--panel']
+  const description = page.description ?? DESCRIPTIONS[page.category] ?? ''
+  const multi = page.sections.length > 1
+  const hasExports = REPO_COMPONENTS.some(
+    (entry) => pageForComponent(entry.file) === `/${id}`
+  )
+  const toc = [
+    ...(multi
+      ? page.sections.map((section) => ({ id: section.id, label: section.title }))
+      : []),
+    ...(installItems.length
+      ? [{ id: 'use-in-project', label: 'Use in your project' }]
+      : []),
+    { id: 'tokens', label: 'Tokens used' },
+    ...(hasExports ? [{ id: 'module-exports', label: 'Module exports' }] : []),
+  ]
 
   return (
-    <div className="flex min-w-0 flex-col gap-4">
+    <div className="flex min-w-0 items-start gap-8">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
       <header className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-base font-semibold text-fg-1">{name}</h2>
+          <h2 className="text-base font-semibold text-fg-1">{page.label}</h2>
           <Badge variant="outline">{theme}</Badge>
+          {multi ? (
+            <span className="text-2xs text-fg-4">{page.sections.length} sections</span>
+          ) : null}
         </div>
         <p className="mt-1 max-w-2xl text-xs text-fg-3">{description}</p>
+        {multi ? (
+          <nav className="mt-2 flex flex-wrap gap-1.5" aria-label="On this page">
+            {page.sections.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="rounded-chip border-[0.5px] border-line-chip px-2 py-0.5 text-2xs text-fg-2 transition-colors hover:bg-control-hover hover:text-fg-1"
+              >
+                {section.title}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </header>
 
       {installItems.length > 0 ? (
-        <section className="rounded-xl border-[0.5px] border-line-panel bg-panel p-3">
+        <section
+          id="use-in-project"
+          className="scroll-mt-20 rounded-xl border-[0.5px] border-line-panel bg-panel p-3"
+        >
           <h3 className="text-xs font-semibold text-fg-1">Use in your project</h3>
           <p className="mt-1 max-w-3xl text-xs text-fg-3">
             Add the registry once to <code>components.json</code> —{' '}
@@ -236,11 +263,39 @@ export function FamilyPage({ id }: { id: string }) {
         </span>
       </div>
 
-      <section className="min-w-0 rounded-xl border-[0.5px] border-line-panel bg-panel p-4">
-        {Demo ? <Demo /> : <Button size="xs">No demo file for {name}</Button>}
-      </section>
+      {page.sections.map((section) =>
+        multi ? (
+          <section
+            key={section.id}
+            id={section.id}
+            className="min-w-0 scroll-mt-16 rounded-xl border-[0.5px] border-line-panel bg-panel p-4"
+          >
+            <div className="mb-3">
+              <h3 className="text-sm font-semibold text-fg-1">{section.title}</h3>
+              {section.note ? (
+                <p className="mt-1 max-w-3xl text-xs text-fg-3">{section.note}</p>
+              ) : null}
+            </div>
+            <SectionDemo section={section} />
+          </section>
+        ) : (
+          <section
+            key={section.id}
+            id={section.id}
+            className="min-w-0 scroll-mt-16 rounded-xl border-[0.5px] border-line-panel bg-panel p-4"
+          >
+            {section.note ? (
+              <p className="mb-3 max-w-3xl text-xs text-fg-3">{section.note}</p>
+            ) : null}
+            <SectionDemo section={section} />
+          </section>
+        )
+      )}
 
-      <section className="rounded-xl border-[0.5px] border-line-panel bg-panel p-3">
+      <section
+        id="tokens"
+        className="scroll-mt-20 rounded-xl border-[0.5px] border-line-panel bg-panel p-3"
+      >
         <h3 className="mb-2 text-xs font-semibold text-fg-1">Tokens used</h3>
         <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
           {tokens.map((token) => <TokenChip key={token} token={token} />)}
@@ -261,6 +316,8 @@ export function FamilyPage({ id }: { id: string }) {
           </Link>
         ) : <span />}
       </nav>
+      </div>
+      <OnThisPage items={toc} />
     </div>
   )
 }

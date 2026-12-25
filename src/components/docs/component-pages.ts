@@ -124,9 +124,10 @@ const FAMILY_FILES: Record<string, string> = {
   'ui/media-player/volume-control.tsx': 'video-player',
 }
 
+import { PAGE_FOR_FAMILY } from './pages'
+
 export function pageForComponent(file: string): string {
   const family = FAMILY_FILES[file]
-  if (family) return `/${family}`
-  // Every editor module is a part of the Document editor family (#83).
-  return '/'
+  if (!family) return '/'
+  return `/${PAGE_FOR_FAMILY[family] ?? family}`
 }

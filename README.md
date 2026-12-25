@@ -107,7 +107,7 @@ Deployed on Railway at `ui.mahmoudw.com` from this repository.
 | `src/components/docs/` | The documentation site: layout, nav, foundations, family pages and one live demo per page (`docs/demos/`) |
 | `src/demo/` | Deterministic sample data the docs demos render |
 | `src/styles/tokens.css` | The token layer; `src/styles.css` maps it into Tailwind |
-| `src/routes/` | TanStack Start routes: `/` overview, `/$page` foundations + component families |
+| `src/routes/` | TanStack Start routes: `/` overview, `/foundations` (single foundations page with TOC), `/<page>` consolidated component pages |
 | `scripts/build-registry.mjs` | Built registry generator (`registry.json` → `public/r`) |
 | `scripts/generate-inventory.mjs` | Regenerates the export inventory the docs coverage uses |
 | `docs/` | `DESIGN_RULES.md` — the long-form rules — and provenance notes for adapted components (`docs/design-system/`) |

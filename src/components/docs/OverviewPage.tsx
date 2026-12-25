@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { Badge } from '#/components/ui/badge'
 import { NAV_GROUPS } from './nav'
+import { DOC_PAGES } from './pages'
 import { PRINCIPLES } from './principles'
 import { TOKEN_AUDIT, type TokenAudit } from './token-data'
 import { useResolvedTheme } from './use-theme'
@@ -27,17 +28,11 @@ const CORE_TOKENS = [
 
 const FOUNDATIONS = [
   ['principles', 'Principles', 'The rules, values, do/don’t pairs and quick tests.'],
-  ['colours', 'Colour roles', 'Surfaces, ink, lines, accent, status and syntax.'],
-  ['radius', 'Radius', 'One base, actions follow height, nested corners derive.'],
-  ['typography', 'Typography', '13px UI, 15px reading, one weight ladder.'],
-  ['spacing', 'Spacing', 'A 4px rhythm and the two control-height ladders.'],
-  ['elevation', 'Elevation', 'Pages are flat; floating surfaces carry the shadow.'],
+  ['colours', 'Colour & theming', 'Surfaces, ink, lines, accent, status, syntax and authored theming.'],
+  ['radius', 'Shape & depth', 'Radius, the 4px spacing rhythm and elevation.'],
+  ['typography', 'Type & writing', 'Typography and content voice.'],
   ['motion', 'Motion', 'Fast in, quick out, reduced-motion safe.'],
-  ['icons', 'Icons', 'Hugeicons, one family, stroke 2.'],
-  ['accessibility', 'Accessibility', 'Contrast floors, focus, keyboard and hit areas.'],
-  ['data-visualisation', 'Data visualisation', 'Eight ordered series, greyscale-safe, never chrome.'],
-  ['content-and-writing', 'Content and writing', 'Sentence case, verb-first actions, states not screens.'],
-  ['theming', 'Theming', 'One source of truth, both themes authored, change roles.'],
+  ['icons', 'Icons & accessibility', 'Hugeicons, contrast floors, focus and data visualisation.'],
 ] as const
 
 function ContrastCard() {
@@ -126,9 +121,6 @@ function ContrastCard() {
 
 export function OverviewPage() {
   const theme = useResolvedTheme()
-  const groups = NAV_GROUPS.filter(
-    (group) => group.id !== 'overview' && group.id !== 'foundations' && group.id !== 'repo'
-  )
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -161,7 +153,10 @@ export function OverviewPage() {
         </div>
       </header>
 
-      <section className="rounded-xl border-[0.5px] border-line-panel bg-panel p-4">
+      <section
+        id="install"
+        className="scroll-mt-20 rounded-xl border-[0.5px] border-line-panel bg-panel p-4"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold text-fg-1">Use in your project</h2>
           <span className="text-2xs text-fg-3">
@@ -208,13 +203,12 @@ npx shadcn@latest add https://ui.mahmoudw.com/r/dialog.json`}</code>
       <section className="rounded-xl border-[0.5px] border-line-panel bg-panel p-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold text-fg-1">Principles</h2>
-          <Link
-            to="/$page"
-            params={{ page: 'principles' }}
+          <a
+            href="/foundations#principles"
             className="inline-flex items-center gap-1 rounded-chip border-[0.5px] border-line-chip px-2 py-0.5 text-2xs text-fg-2 transition-colors duration-hover-out hover:bg-control-hover hover:text-fg-1 hover:duration-instant"
           >
-            Read the 15 principles <span aria-hidden="true">→</span>
-          </Link>
+            Read the foundations <span aria-hidden="true">→</span>
+          </a>
         </div>
         <p className="mt-1 max-w-3xl text-sm text-fg-3">
           The rules behind the tokens, each with its concrete values, a
@@ -233,17 +227,16 @@ npx shadcn@latest add https://ui.mahmoudw.com/r/dialog.json`}</code>
         </ol>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {FOUNDATIONS.map(([id, label, description]) => (
-            <Link
+            <a
               key={id}
-              to="/$page"
-              params={{ page: id }}
+              href={`/foundations#${id}`}
               className="rounded-lg border-[0.5px] border-line-chip bg-raised p-2.5 transition-colors duration-hover-out hover:bg-control-hover hover:duration-instant"
             >
               <span className="block text-xs font-medium text-fg-1">{label}</span>
               <span className="mt-0.5 block text-2xs leading-snug text-fg-3">
                 {description}
               </span>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -263,32 +256,23 @@ npx shadcn@latest add https://ui.mahmoudw.com/r/dialog.json`}</code>
         </section>
       </div>
 
-      <section>
-        <h2 className="mb-2 text-sm font-semibold text-fg-1">Components</h2>
+      <section id="components" className="scroll-mt-20">
+        <div className="mb-2 flex items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-fg-1">Components</h2>
+          <span className="text-2xs tabular-nums text-fg-3">{DOC_PAGES.length}</span>
+        </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {groups.map((group) => (
-            <div
-              key={group.id}
-              className="rounded-xl border-[0.5px] border-line-panel bg-panel p-3"
+          {DOC_PAGES.map((page) => (
+            <Link
+              key={page.id}
+              to={`/${page.id}`}
+              className="rounded-xl border-[0.5px] border-line-panel bg-panel p-3 transition-colors duration-hover-out hover:bg-control-hover hover:duration-instant"
             >
-              <div className="mb-2 flex items-baseline justify-between gap-2">
-                <h3 className="text-xs font-semibold text-fg-1">{group.label}</h3>
-                <span className="text-2xs tabular-nums text-fg-3">
-                  {group.items.length}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {group.items.map((item) => (
-                  <Link
-                    key={item.id}
-                    to={item.path}
-                    className="rounded-chip border-[0.5px] border-line-chip px-1.5 py-0.5 text-2xs text-fg-2 transition-colors hover:bg-control-hover hover:text-fg-1"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+              <span className="block text-xs font-medium text-fg-1">{page.label}</span>
+              <span className="mt-0.5 block text-2xs leading-snug text-fg-3">
+                {page.description}
+              </span>
+            </Link>
           ))}
         </div>
       </section>
