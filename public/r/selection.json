@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "selection",
+  "title": "Selection",
+  "description": "Selection helpers used by the bulk selection and list-row components.",
+  "files": [
+    {
+      "path": "src/lib/selection.ts",
+      "content": "/**\n * Grouped selection for list rows and table rows.\n *\n * A selected row is a run `start` when the row before it (in the same visual\n * group) is not selected, and a run `end` when the row after it is not\n * selected. A lone selected row is therefore both `start` and `end`; a middle\n * row in a run is neither. Groups are separate arrays so a group header (or\n * any other visual break) always starts a new run.\n */\nexport interface SelectionEdges {\n  start: boolean\n  end: boolean\n}\n\nexport function computeSelectionEdges(\n  groups: readonly (readonly string[])[],\n  selectedIds: readonly string[] | ReadonlySet<string>\n): Map<string, SelectionEdges> {\n  const selected =\n    selectedIds instanceof Set ? selectedIds : new Set(selectedIds)\n  const edges = new Map<string, SelectionEdges>()\n\n  for (const group of groups) {\n    for (let index = 0; index < group.length; index++) {\n      const id = group[index]\n      if (!selected.has(id)) continue\n      const previous = index > 0 && selected.has(group[index - 1])\n      const next = index < group.length - 1 && selected.has(group[index + 1])\n      edges.set(id, { start: !previous, end: !next })\n    }\n  }\n\n  return edges\n}\n",
+      "type": "registry:lib",
+      "target": "src/lib/selection.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

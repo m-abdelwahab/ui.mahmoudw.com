@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glyph-paths",
+  "title": "Glyph Paths",
+  "description": "Glyph Paths app composition.",
+  "dependencies": [
+    "@hugeicons/react"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/glyph-paths.tsx",
+      "content": "import type { IconSvgElement } from \"@hugeicons/react\"\nimport { createElement } from \"react\"\n\n/**\n * Render a Hugeicons free glyph's paths, matching `components/icons/icon.tsx`:\n * 24x24 grid, currentColor, stroke-width 2. Used where a status/priority glyph\n * needs extra marks (e.g. the progress fill) inside the same viewBox.\n */\nexport function GlyphPaths({ icon }: { icon: IconSvgElement }) {\n  return (\n    <>\n      {icon.map(([tag, attrs], index) =>\n        createElement(tag, {\n          ...attrs,\n          key: index,\n          stroke: \"currentColor\",\n          strokeWidth: 2,\n        })\n      )}\n    </>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/glyph-paths.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

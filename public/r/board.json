@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "board",
+  "title": "Board",
+  "description": "Board app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/board-column.json",
+    "https://ui.mahmoudw.com/r/demo-issues.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/board.tsx",
+      "content": "import { cn } from \"cn\"\n\nimport { BoardColumn } from \"#/components/app/board-column\"\nimport { issueStatusLabels, type Issue, type IssueStatus } from \"#/demo/issues\"\n\nconst boardStatuses: IssueStatus[] = [\n  \"backlog\",\n  \"todo\",\n  \"in-progress\",\n  \"done\",\n  \"canceled\",\n]\n\nexport interface BoardProps {\n  issues: Issue[]\n  onOpenCard?: (issue: Issue) => void\n  /** Column order/visibility; defaults to the five main statuses. */\n  statuses?: IssueStatus[]\n  className?: string\n}\n\n/** Horizontal board: status columns, gap-2, horizontal scroll. */\nexport function Board({\n  issues,\n  onOpenCard,\n  statuses = boardStatuses,\n  className,\n}: BoardProps) {\n  return (\n    <div\n      data-slot=\"board\"\n      className={cn(\"flex gap-2 overflow-x-auto px-2 pb-1\", className)}\n    >\n      {statuses.map((status) => (\n        <BoardColumn\n          key={status}\n          status={status}\n          label={issueStatusLabels[status]}\n          issues={issues.filter((issue) => issue.status === status)}\n          onOpenCard={onOpenCard}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/board.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

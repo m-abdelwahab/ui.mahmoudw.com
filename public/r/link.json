@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link",
+  "title": "Link",
+  "description": "Link UI component.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/link.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { ArrowUpRightIcon } from \"#/components/icons/icon\"\n\nexport type LinkProps = React.ComponentProps<\"a\"> & {\n  /** Adds the external-arrow glyph, opens a new tab and announces it. */\n  external?: boolean\n  /** `default` is body ink; `muted` recedes one rung. */\n  variant?: \"default\" | \"muted\"\n}\n\n/**\n * Text link: inline, no underline at rest,\n * underline appears on hover, an arrow marks external destinations, and the\n * visited state is deliberately not styled (both link states share one ink).\n */\nfunction Link({\n  className,\n  variant = \"default\",\n  external = false,\n  href,\n  target,\n  rel,\n  children,\n  ...props\n}: LinkProps) {\n  const opensNewTab = external && (target ?? \"_blank\") === \"_blank\"\n  return (\n    <a\n      href={href}\n      data-slot=\"link\"\n      data-variant={variant}\n      data-external={external || undefined}\n      target={external ? target ?? \"_blank\" : target}\n      rel={external ? rel ?? \"noreferrer noopener\" : rel}\n      className={cn(\n        \"group/link inline cursor-pointer rounded-xs underline-offset-2 outline-none transition-colors duration-hover-out hover:duration-instant hover:underline focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-ring focus-visible:outline-offset-1\",\n        variant === \"default\"\n          ? \"text-fg-1 visited:text-fg-1 hover:decoration-fg-3\"\n          : \"text-fg-2 visited:text-fg-2 hover:text-fg-1 hover:decoration-fg-4\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {external ? (\n        <>\n          {'\\u00a0'}\n          <ArrowUpRightIcon\n            aria-hidden=\"true\"\n            className=\"inline size-3 align-[-0.1em] text-fg-3\"\n          />\n          {opensNewTab ? (\n            <span className=\"sr-only\"> (opens in a new tab)</span>\n          ) : null}\n        </>\n      ) : null}\n    </a>\n  )\n}\n\nexport { Link }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/link.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

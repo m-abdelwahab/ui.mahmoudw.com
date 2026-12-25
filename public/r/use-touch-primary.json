@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-touch-primary",
+  "title": "useTouchPrimary",
+  "description": "Pointer media hook used by the scroll area.",
+  "files": [
+    {
+      "path": "src/hooks/use-touch-primary.ts",
+      "content": "import * as React from \"react\"\n\n/**\n * True when the device's primary pointer is coarse (finger/stylus) and it can\n * actually touch. Used by ScrollArea to choose native scrolling chrome.\n *\n * Adapted from Lina's `useTouchPrimary` hook\n * (https://github.com/SameerJS6/lina, MIT © SameerJS6).\n */\nexport function useTouchPrimary() {\n  const [isTouchPrimary, setIsTouchPrimary] = React.useState(false)\n\n  React.useEffect(() => {\n    if (typeof window === \"undefined\") return\n\n    const controller = new AbortController()\n    const { signal } = controller\n\n    const update = () => {\n      const hasTouch = \"ontouchstart\" in window || navigator.maxTouchPoints > 0\n      const prefersTouch = window.matchMedia(\"(pointer: coarse)\").matches\n      setIsTouchPrimary(hasTouch && prefersTouch)\n    }\n\n    const coarse = window.matchMedia(\"(pointer: coarse)\")\n    coarse.addEventListener(\"change\", update, { signal })\n    window.addEventListener(\"pointerdown\", update, { signal })\n\n    update()\n\n    return () => controller.abort()\n  }, [])\n\n  return isTouchPrimary\n}\n",
+      "type": "registry:hook",
+      "target": "src/hooks/use-touch-primary.ts"
+    }
+  ],
+  "type": "registry:hook"
+}

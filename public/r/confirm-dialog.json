@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-dialog",
+  "title": "Confirm Dialog",
+  "description": "Confirm Dialog app composition.",
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/alert-dialog.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/confirm-dialog.tsx",
+      "content": "import {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from \"#/components/ui/alert-dialog.tsx\"\n\n/* --------------------------------------------------------------------------\n   ConfirmDialog — Destructive confirm (spec §5.3: 480×199, title\n   names the object, body states recoverability, [Cancel][red confirm]).\n   Example title: `Delete \"MAH-33 ‒ Reminder flow\"?`\n   -------------------------------------------------------------------------- */\n\nexport function ConfirmDialog({\n  open,\n  onOpenChange,\n  title,\n  description,\n  confirmLabel = \"Delete\",\n  destructive = true,\n  onConfirm,\n}: {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description?: string\n  confirmLabel?: string\n  destructive?: boolean\n  onConfirm?: () => void\n}) {\n  return (\n    <AlertDialog open={open} onOpenChange={onOpenChange}>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>{title}</AlertDialogTitle>\n          {description && (\n            <AlertDialogDescription>{description}</AlertDialogDescription>\n          )}\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction\n            variant={destructive ? \"destructive\" : \"default\"}\n            onClick={() => {\n              onConfirm?.()\n              onOpenChange(false)\n            }}\n          >\n            {confirmLabel}\n          </AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/confirm-dialog.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

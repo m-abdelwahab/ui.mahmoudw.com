@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "board-column",
+  "title": "Board Column",
+  "description": "Board Column app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/board-card.json",
+    "https://ui.mahmoudw.com/r/demo-issues.json",
+    "https://ui.mahmoudw.com/r/icon.json",
+    "https://ui.mahmoudw.com/r/status-icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/board-column.tsx",
+      "content": "import { EllipsisIcon, PlusIcon } from \"#/components/icons/icon\"\nimport { cn } from \"cn\"\n\nimport { BoardCard } from \"#/components/app/board-card\"\nimport { StatusIcon } from \"#/components/app/status-icon\"\nimport type { Issue, IssueStatus } from \"#/demo/issues\"\n\nexport interface BoardColumnProps {\n  status: IssueStatus\n  label: string\n  issues: Issue[]\n  onOpenCard?: (issue: Issue) => void\n  className?: string\n}\n\n/**\n * ≈324-wide board column: h-9 header (status icon, 13/500 title, count,\n * hover-revealed ⋯ and + 24×24 ghosts) over a subtle band well (rounded-lg)\n * holding 2px-gapped cards.\n */\nexport function BoardColumn({\n  status,\n  label,\n  issues,\n  onOpenCard,\n  className,\n}: BoardColumnProps) {\n  return (\n    <div\n      data-slot=\"board-column\"\n      className={cn(\"group/column flex w-[324px] shrink-0 flex-col\", className)}\n    >\n      <div className=\"flex h-9 shrink-0 items-center gap-2 px-1\">\n        <StatusIcon status={status} />\n        <span className=\"min-w-0 truncate text-sm font-medium text-fg-1\">\n          {label}\n        </span>\n        <span className=\"text-xs font-medium text-fg-3\">{issues.length}</span>\n        <div className=\"ml-auto flex items-center gap-1 opacity-0 transition-opacity duration-hover-out group-hover/column:opacity-100 group-focus-within/column:opacity-100\">\n          <button\n            type=\"button\"\n            aria-label={`Options for ${label}`}\n            className=\"grid size-6 place-items-center rounded-action-24 text-fg-3 transition-colors duration-hover-out outline-none hover:bg-control-hover hover:text-fg-1 hover:duration-instant focus-visible:outline-1 focus-visible:outline-ring\"\n          >\n            <EllipsisIcon className=\"size-3.5\" />\n          </button>\n          <button\n            type=\"button\"\n            aria-label={`Add issue to ${label}`}\n            className=\"grid size-6 place-items-center rounded-action-24 text-fg-3 transition-colors duration-hover-out outline-none hover:bg-control-hover hover:text-fg-1 hover:duration-instant focus-visible:outline-1 focus-visible:outline-ring\"\n          >\n            <PlusIcon className=\"size-3.5\" />\n          </button>\n        </div>\n      </div>\n\n      <div\n        data-slot=\"board-column-well\"\n        className=\"flex min-h-24 flex-col gap-2 rounded-lg bg-band/40 px-px py-1\"\n      >\n        {issues.map((issue) => (\n          <BoardCard key={issue.id} issue={issue} onClick={onOpenCard} />\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/board-column.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

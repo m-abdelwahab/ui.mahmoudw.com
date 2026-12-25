@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-styles",
+  "title": "Menu Styles",
+  "description": "Menu Styles UI component.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/menu-styles.ts",
+      "content": "import { cn } from \"cn\"\n\n/**\n * One class vocabulary for the floating menu family (dropdown, context menu,\n * menubar submenus). Grammar: DESIGN_RULES.md \"Menu / list grammar\" — surface\n * `bg-floating border-line-floating rounded-xl shadow-menu p-1.5`, 32px items,\n * 16px icons, right-aligned keycaps, one `bg-highlight` for pointer + keyboard.\n *\n * The behaviour/primitive is Base UI Menu / Context Menu (MIT, Material-UI SAS);\n * these strings are ours and live here so the families cannot drift apart.\n */\n\n/** Popup surface shared by every menu and submenu. */\nexport const MENU_CONTENT =\n  \"z-50 max-h-(--available-height) min-w-[180px] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl border-[0.5px] border-line-floating bg-floating p-1.5 text-fg-2 shadow-menu outline-none data-open:animate-pop-in data-closed:animate-pop-out data-closed:overflow-hidden\"\n\n/** An interactive row: 32px, 8px gap, hover/keyboard highlight, 16px icons. */\nexport const MENU_ITEM = cn(\n  \"relative flex h-8 cursor-default items-center gap-2 rounded-menu-item px-2 text-sm text-fg-2 outline-hidden select-none\",\n  \"data-highlighted:bg-highlight data-highlighted:text-fg-1\",\n  \"data-inset:pl-8\",\n  \"data-[variant=destructive]:text-destructive data-[variant=destructive]:data-highlighted:bg-highlight data-[variant=destructive]:data-highlighted:text-destructive data-[variant=destructive]:*:[svg]:text-destructive\",\n  \"data-disabled:pointer-events-none data-disabled:opacity-60\",\n  \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-fg-3\"\n)\n\n/** A row that opens a submenu: highlighted while the submenu is open. */\nexport const MENU_SUB_TRIGGER = cn(\n  MENU_ITEM,\n  \"data-open:bg-highlight data-open:text-fg-1\"\n)\n\n/** Checkbox and radio rows reserve a trailing indicator column. */\nexport const MENU_TOGGLE_ITEM = cn(MENU_ITEM, \"w-full pr-8\")\n\n/** Group caption: 12/500, 28px band, aligned to the item label. */\nexport const MENU_LABEL = cn(\n  \"flex h-7 items-center px-2 text-xs font-medium text-fg-3 select-none\",\n  \"data-inset:pl-8\"\n)\n\n/** Separator: 12px block, hairline in the floating border role. */\nexport const MENU_SEPARATOR = \"-mx-1.5 my-1.5 h-px bg-line-floating\"\n\n/** Trailing keycap text; the 4px right margin offsets the chevron glyph inset. */\nexport const MENU_SHORTCUT =\n  \"ml-auto mr-1 text-2xs font-medium tracking-normal text-fg-3\"\n\n/** Trailing check/selected marker slot shared by checkbox and radio rows. */\nexport const MENU_INDICATOR =\n  \"pointer-events-none absolute right-2 flex size-4 items-center justify-center\"\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/menu-styles.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

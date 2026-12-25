@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "group-header",
+  "title": "Group Header",
+  "description": "Group Header app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/demo-issues.json",
+    "https://ui.mahmoudw.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/group-header.tsx",
+      "content": "import { ChevronRightIcon, PlusIcon } from \"#/components/icons/icon\"\nimport { cn } from \"cn\"\n\nimport type { IssueProject } from \"#/demo/issues\"\n\n/**\n * Band fill: dark ≈ lch(10.2) — `--band` (7.32) mixed 2% with the project\n * colour (spec §5.4). Light theme gets a barely-there band instead: 3% of fg\n * mixed into the panel (≈ lch 95.3), still tinted 2% by the project hue —\n * matching 15-light/pages/issues-list.png. `light-dark()` resolves via the\n * document color-scheme, so no new token is needed.\n */\nfunction bandColor(projectColor?: string): string | undefined {\n  if (!projectColor) return undefined\n  const light = `color-mix(in oklab, var(--fg-1) 3%, var(--panel))`\n  const dark = `color-mix(in oklab, ${projectColor} 2%, var(--band))`\n  return `light-dark(color-mix(in oklab, ${projectColor} 2%, ${light}), ${dark})`\n}\n\nexport interface GroupHeaderProps {\n  label: string\n  count: number\n  /** Project colours the 36px band via a 2% color-mix tint. */\n  project?: IssueProject\n  collapsed?: boolean\n  onToggle?: () => void\n  onAdd?: () => void\n  className?: string\n}\n\n/**\n * 36px group band: margin 0 8px, rounded-md, band tinted 2% with the project\n * colour; 20×20 collapse chevron (rotate duration-quick), 16px project icon,\n * 13/500 name, 12/500 count, hover-revealed 24×24 `+` at the right.\n * Collapse itself is instant — no height animation.\n */\nexport function GroupHeader({\n  label,\n  count,\n  project,\n  collapsed = false,\n  onToggle,\n  onAdd,\n  className,\n}: GroupHeaderProps) {\n  return (\n    <div\n      data-slot=\"group-header\"\n      className={cn(\n        \"mx-2 flex h-group items-center gap-2 rounded-md pr-1\",\n        className\n      )}\n      style={{ backgroundColor: bandColor(project?.color) }}\n    >\n      <button\n        type=\"button\"\n        data-slot=\"group-header-chevron\"\n        aria-label={collapsed ? \"Expand group\" : \"Collapse group\"}\n        aria-expanded={!collapsed}\n        onClick={onToggle}\n        className=\"grid size-5 shrink-0 place-items-center rounded-action-20 text-fg-3 transition-colors duration-hover-out outline-none hover:bg-control-hover hover:text-fg-1 hover:duration-instant focus-visible:outline-1 focus-visible:outline-ring\"\n      >\n        <ChevronRightIcon\n          className={cn(\n            \"size-3.5 transition-transform duration-quick\",\n            !collapsed && \"rotate-90\"\n          )}\n        />\n      </button>\n\n      {project ? (\n        <span\n          data-slot=\"group-header-icon\"\n          aria-hidden\n          className=\"grid size-4 shrink-0 place-items-center text-[13px] leading-none\"\n          style={{ color: project.color }}\n        >\n          {project.icon}\n        </span>\n      ) : null}\n\n      <span\n        data-slot=\"group-header-name\"\n        className=\"min-w-0 truncate px-0.5 text-sm font-medium text-fg-1\"\n      >\n        {label}\n      </span>\n\n      <span data-slot=\"group-header-count\" className=\"text-xs font-medium text-fg-3\">\n        {count}\n      </span>\n\n      <button\n        type=\"button\"\n        data-slot=\"group-header-add\"\n        aria-label=\"Add issue to group\"\n        onClick={onAdd}\n        className=\"ml-auto grid size-6 shrink-0 place-items-center rounded-action-24 text-fg-3 opacity-0 transition-[opacity,color,background-color] duration-hover-out outline-none hover:bg-control-hover hover:text-fg-1 hover:duration-instant focus-visible:opacity-100 focus-visible:outline-1 focus-visible:outline-ring group-hover/section:opacity-100\"\n      >\n        <PlusIcon className=\"size-3.5\" />\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/group-header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

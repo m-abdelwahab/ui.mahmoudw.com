@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reticle",
+  "title": "Reticle",
+  "description": "Reticle UI component.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/reticle.tsx",
+      "content": "import { cn } from \"cn\"\n\n/**\n * `Reticle` — the centre dot for first-person views.\n *\n * A single 4px dot on the 4px grid, drawn in the media tone (`--on-solid`\n * white) with a subtle contrast ring (`--media-scrim-soft`) so it stays\n * readable over any part of the 3D scene. `idle` is the neutral state;\n * `active` marks an interactable under the dot and swaps the ink to the\n * accent (Indigo) while scaling up a notch with system motion\n * (`duration-quick` + `ease-out-expo`, collapsed under reduced motion).\n *\n * The dot is `aria-hidden` (a decorative duplicate of state already carried\n * by the interaction prompt), never taking focus or the pointer.\n */\n\nexport type ReticleState = \"idle\" | \"active\"\n\ninterface ReticleProps {\n  /** `idle` neutral, `active` when an interactable is targeted. */\n  state?: ReticleState\n  /** Fade the reticle out (e.g. when the pointer is not locked). */\n  hidden?: boolean\n  className?: string\n}\n\nfunction Reticle({ state = \"idle\", hidden = false, className }: ReticleProps) {\n  const active = state === \"active\"\n\n  return (\n    <div\n      data-slot=\"reticle\"\n      data-state={state}\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none size-1 select-none rounded-dot bg-on-solid\",\n        \"shadow-[0_0_0_1px_var(--media-scrim-soft)]\",\n        \"transition-[background-color,scale,opacity] duration-quick ease-out-expo\",\n        active && \"scale-125 bg-primary\",\n        hidden && \"opacity-0\",\n        className\n      )}\n    />\n  )\n}\n\nexport { Reticle }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/reticle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "due-chip",
+  "title": "Due Chip",
+  "description": "Due Chip app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/date.json",
+    "https://ui.mahmoudw.com/r/icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/due-chip.tsx",
+      "content": "import { CalendarIcon } from \"#/components/icons/icon\"\nimport { cn } from \"cn\"\n\nimport { dueTone, formatDay, type DueTone } from \"#/components/app/date\"\n\nconst toneClasses: Record<DueTone, string> = {\n  overdue: \"border-due-overdue/40 text-due-overdue\",\n  soon: \"text-due-soon\",\n  normal: \"text-fg-3\",\n}\n\nexport interface DueChipProps {\n  date: string | Date\n  /** Override the automatic overdue/soon/normal tone. */\n  tone?: DueTone\n  className?: string\n}\n\n/**\n * Same chip shape as LabelChip with a 14px calendar icon. Overdue uses\n * --due-overdue, due within a week --due-soon, otherwise fg-3.\n */\nexport function DueChip({ date, tone, className }: DueChipProps) {\n  const resolved = tone ?? dueTone(date)\n  return (\n    <span\n      data-slot=\"due-chip\"\n      data-tone={resolved}\n      className={cn(\n        \"inline-flex h-chip shrink-0 cursor-default items-center gap-1.5 rounded-chip border-[0.5px] border-line-chip px-2 transition-colors duration-hover-out hover:bg-control-hover hover:duration-instant\",\n        toneClasses[resolved],\n        className\n      )}\n    >\n      <CalendarIcon className=\"size-3.5 shrink-0\" />\n      <span className=\"text-xs font-ui\">{formatDay(date)}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/due-chip.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

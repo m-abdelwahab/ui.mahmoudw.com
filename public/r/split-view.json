@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-view",
+  "title": "Split View",
+  "description": "Split View app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/split-view.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/* ==========================================================================\n   SplitView — list column + detail pane (spec §4.4 / §7.5):\n\n   - list column 400 wide with a 0.5px line-panel divider\n   - detail pane takes the remainder\n   - below 640px the detail pane hides and the list goes full-width\n     (approximation: the real responsive behaviour swaps panes on\n     selection, which needs routing state this component deliberately\n     doesn't own)\n   ========================================================================== */\n\nfunction SplitView({\n  list,\n  detail,\n  listWidth = 400,\n  className,\n  listClassName,\n  detailClassName,\n}: {\n  list: React.ReactNode\n  detail?: React.ReactNode\n  listWidth?: number\n  className?: string\n  listClassName?: string\n  detailClassName?: string\n}) {\n  return (\n    <div\n      data-slot=\"split-view\"\n      className={cn(\"flex min-h-0 w-full\", className)}\n    >\n      <div\n        data-slot=\"split-view-list\"\n        style={listWidth !== 400 ? { width: listWidth } : undefined}\n        className={cn(\n          \"flex min-h-0 w-full shrink-0 flex-col border-r-[0.5px] border-line-panel sm:w-[400px]\",\n          listClassName\n        )}\n      >\n        {list}\n      </div>\n      <div\n        data-slot=\"split-view-detail\"\n        className={cn(\n          \"hidden min-h-0 min-w-0 flex-1 sm:block\",\n          detailClassName\n        )}\n      >\n        {detail}\n      </div>\n    </div>\n  )\n}\n\nexport { SplitView }\n",
+      "type": "registry:component",
+      "target": "src/components/app/split-view.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,1037 @@
+/* ==========================================================================
+   Design tokens — the site's colour and roundness.
+
+   Colour is Radix Colors, 12 steps per scale: Slate for every neutral, Indigo
+   for the accent (solid = Indigo 9), plus green / amber / red / blue / teal /
+   crimson / grass / violet / orange / cyan for status and chart series. Step
+   roles: 1 app background · 2 subtle background · 3 UI element bg · 4 hovered
+   element · 5 active/selected · 6 subtle border · 7 element border · 8 strong
+   border · 9 solid · 10 solid hover · 11 low-contrast text · 12 high-contrast
+   text. The step used is named next to each token.
+
+   Roundness derives from one base radius (10px): xs 4, sm 6, md 8, lg 10,
+   xl 14, hero 18. Actions follow their height; only radio buttons are fully
+   round.
+
+   - Structure: raw literal values live in the theme blocks below (:root light,
+     .dark / :root[data-theme="dark"] dark, plus the prefers-color-scheme
+     fallback which mirrors the dark literals — keep those two blocks in sync).
+     Everything derived (shadcn mapping, legacy aliases, selection, header
+     tint) is declared ONCE and resolves per theme, because all theming
+     happens on the html element (:root itself).
+   - Tailwind utilities are exposed via @theme blocks at the bottom.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Content palette, status, charts and syntax — light values.
+   Dark overrides live in the dark blocks below.
+   -------------------------------------------------------------------------- */
+:root {
+  /* 9-colour content palette (callouts / icons / projects / labels) */
+  --c-neutral: #8b8d98; /* slate 9 */
+  --c-slate: #80838d; /* slate 10 */
+  --c-indigo: #3e63dd; /* indigo 9 */
+  --c-cyan: #26b5ce; /* no Radix step: site content colour */
+  --c-green: #30a46c; /* green 9 */
+  --c-yellow: #ffc53d; /* amber 9 */
+  --c-orange: #ffba18; /* amber 10 */
+  --c-pink: #f0cac3; /* no Radix step: site content colour */
+  --c-red: #e5484d; /* red 9 */
+
+  /* WHOOP data palette — recovery bands, sleep stages and HR zones for the
+     /health charts. Data encoding only; page chrome stays on neutral tokens. */
+  --whoop-recovery-high: #0e9f3f;
+  --whoop-recovery-medium: #b08a00;
+  --whoop-recovery-low: #d40022;
+  --whoop-strain: #0093e7;
+  --whoop-zone-0: #bfd9e8;
+  --whoop-zone-1: #93c4de;
+  --whoop-zone-2: #5fa6c9;
+  --whoop-zone-3: #2e82b4;
+  --whoop-zone-4: #00699c;
+  --whoop-zone-5: #004c73;
+  --whoop-stage-light: #7ba1bb;
+  --whoop-stage-sws: #38566b;
+  --whoop-stage-rem: #67aee6;
+  --whoop-stage-awake: #c4ccd2;
+  --whoop-stage-need: #00997a;
+
+  /* Status */
+  --status-backlog: #8b8d98; /* slate 9 */
+  --status-todo: #60646c; /* slate 11 */
+  --status-in-progress: #ffc53d; /* amber 9 */
+  --status-in-progress-foreground: #111111;
+  --status-done: #3e63dd; /* indigo 9 */
+  --status-done-foreground: #ffffff;
+  --status-canceled: #8b8d98; /* slate 9 */
+
+  /* Callout status scales — Radix steps: fill 3, border 6, icon 11, text 12. */
+  --callout-info-bg: #edf2fe; /* indigo 3 */
+  --callout-info-border: #c1d0ff; /* indigo 6 */
+  --callout-info-icon: #3a5bc7; /* indigo 11 */
+  --callout-info-text: #1f2d5c; /* indigo 12 */
+  --callout-success-bg: #e6f6eb; /* green 3 */
+  --callout-success-border: #adddc0; /* green 6 */
+  --callout-success-icon: #218358; /* green 11 */
+  --callout-success-text: #193b2d; /* green 12 */
+  --callout-warning-bg: #fff7c2; /* amber 3 */
+  --callout-warning-border: #f3d673; /* amber 6 */
+  --callout-warning-icon: #ab6400; /* amber 11 */
+  --callout-warning-text: #4f3422; /* amber 12 */
+  --callout-danger-bg: #feebec; /* red 3 */
+  --callout-danger-border: #fdbdbe; /* red 6 */
+  --callout-danger-icon: #ce2c31; /* red 11 */
+  --callout-danger-text: #641723; /* red 12 */
+  --callout-note-bg: #f0f0f3; /* slate 3 */
+  --callout-note-border: #d9d9e0; /* slate 6 */
+  --callout-note-icon: #60646c; /* slate 11 */
+  --callout-note-text: #1c2024; /* slate 12 */
+
+  /* Priority */
+  --priority-urgent: #ffc53d; /* amber 9 */
+  --priority-bar-on: #8b8d98; /* slate 9 */
+  --priority-bar-off: #d9d9e0; /* slate 6 */
+
+  /* Due dates */
+  --due-overdue: #e5484d; /* red 9 */
+  --due-soon: #ffc53d; /* amber 9 */
+  --due-normal: #8b8d98; /* slate 9 */
+
+  /* Misc semantic */
+  --label-dot: #3e63dd; /* indigo 9 */
+  --avatar: #3e63dd; /* indigo 9 */
+  --success: #30a46c; /* green 9 */
+  --success-foreground: #111111;
+  --danger-foreground: #111111;
+  --info-foreground: #ffffff;
+  /* Text/glyph on a solid chromatic fill (avatar tile, destructive button) */
+  --on-solid: #ffffff; /* pure white, both themes */
+
+  /* Charts — categorical series; adjacent entries differ in hue and step so
+     neighbouring lines/bars also differ in lightness. */
+  --chart-1: #3e63dd; /* indigo 9 */
+  --chart-2: #ffc53d; /* amber 9 */
+  --chart-3: #12a594; /* teal 9 */
+  --chart-4: #cb1d63; /* crimson 11 */
+  --chart-5: #46a758; /* grass 9 */
+  --chart-6: #654dc4; /* violet 10 */
+  --chart-7: #f76b15; /* orange 9 */
+  --chart-8: #0797b9; /* cyan 10 */
+
+  /* Code syntax — Radix steps chosen so every token meets ≥4.5:1 on the light
+     raised surface. Feeds the Shiki CSS-variables theme via src/styles/shiki.css. */
+  --syntax-keyword: #3a5bc7; /* indigo 11 */
+  --syntax-function: #0d74ce; /* blue 11 */
+  --syntax-string: #193b2d; /* green 12 */
+  --syntax-plain: #1c2024; /* slate 12 */
+  --syntax-comment: #60646c; /* slate 11 */
+  --syntax-number: #4f3422; /* amber 12 */
+  --syntax-punctuation: #60646c; /* slate 11 */
+  --syntax-variable: #60646c; /* slate 11 */
+  --syntax-type: #3a5bc7; /* indigo 11 */
+}
+
+/* --------------------------------------------------------------------------
+   Light theme (default).
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Base radius — every other radius derives from this 10px value */
+  --radius: 10px;
+
+  /* Surfaces */
+  --window: #f9f9fb; /* slate 2 */
+  --panel: #fcfcfd; /* slate 1 */
+  --band: #f9f9fb; /* slate 2 */
+  --raised: #f9f9fb; /* slate 2: input / composer / code block / board card */
+  --row-hover: #0000330f; /* slate A3 */
+  --nav-hover: #0000330f; /* slate A3 */
+  --control: #f0f0f3; /* slate 3 */
+  --control-hover: #e8e8ec; /* slate 4 */
+  --floating: #fcfcfd; /* slate 1 */
+  --select: #e8e8ec; /* slate 4 */
+  --nav-active: #00002d17; /* slate A4 */
+  --highlight: #00002d17; /* slate A4 */
+  --selected: #0044ff1e; /* indigo A4 */
+  --sunken: #f9f9fb; /* slate 2 */
+  --emoji-panel: #fcfcfd; /* slate 1 */
+
+  /* Text ladder */
+  --fg-1: #1c2024; /* slate 12 */
+  --fg-2: #60646c; /* slate 11 */
+  --fg-3: #60646c; /* slate 11 */
+  --fg-4: #60646c; /* slate 11 */
+  --fg-nav: #60646c; /* slate 11 */
+  --fg-icon: #60646c; /* slate 11 */
+
+  /* Border ladder, 0.5px hairlines */
+  --line-panel: #d9d9e0; /* slate 6 */
+  --line-chip: #d9d9e0; /* slate 6 */
+  --line-block: #d9d9e0; /* slate 6: fields match the outline button */
+  --line-table: #d9d9e0; /* slate 6 */
+  --line-floating: #cdced6; /* slate 7 */
+  --line-inline: #b9bbc6; /* slate 8 */
+
+  /* Scrollbar thumb */
+  --scrollbar-thumb: #8b8d98; /* slate 9 */
+
+  /* Toggle-off track */
+  --toggle-off-track: #8b8d98; /* slate 9 */
+
+  /* Inline-comment highlight: pale yellow (derived; dark value below) */
+  --comment-highlight: lch(94 25 86);
+
+  /* Elevation */
+  --elev-panel: 0 0.5px 1px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04);
+  --elev-button: 0 0.5px 1px rgb(0 0 0 / 0.08);
+  --elev-menu: 0 6px 18px rgb(0 0 0 / 0.02), 0 3px 9px rgb(0 0 0 / 0.04),
+    0 1px 1px rgb(0 0 0 / 0.04);
+  --elev-modal: 0 9px 48px rgb(0 0 0 / 0.08), 0 6px 24px rgb(0 0 0 / 0.1),
+    0 1px 1px rgb(0 0 0 / 0.04);
+  --elev-inline: 0 0.5px 1px rgb(0 0 0 / 0.08);
+
+  /* Brand primary: Indigo 9 with white text */
+  --primary: #3e63dd; /* indigo 9 */
+  --primary-foreground: #ffffff;
+  --primary-hover: #3358d4; /* indigo 10 */
+  --primary-pressed: #3a5bc7; /* indigo 11 */
+
+  /* Focus ring and link */
+  --ring: #3e63dd; /* indigo 9, same as primary */
+  --link: #3a5bc7; /* indigo 11 */
+
+  /* Destructive */
+  --destructive: #e5484d; /* red 9 */
+
+  /* Thumb edge (switch + slider knobs) */
+  --thumb-ring: #80838d; /* slate 10 */
+
+  /* Modal scrim: 20% black in light (was bg-black/20) */
+  --overlay: rgb(0 0 0 / 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Media ink & scrims — theme-invariant on purpose.
+
+   UI that floats over imagery / video / the 3D room always sits on a dark
+   backdrop in both themes (the scene gradient, or the video scrim), so its
+   ink is a white ramp — not a light/dark pair — and its surfaces are black
+   alpha scrims. Keeping these out of the theme blocks is the point: a light
+   or a dark page behind a dark image must not recolor the controls.
+
+   Contrast (WCAG, ink against --media-scrim; worst case is the scrim over a
+   pure-white frame, the scene is lower):
+     --on-solid    #ffffff        → 10.0:1 (18.9:1 on the scene)
+     --on-solid-2  white / 0.80   →  7.1:1 (12.2:1 on the scene)
+     --on-solid-3  white / 0.60   →  4.8:1 ( 7.2:1 on the scene)  ← the floor
+   Text roles (on-solid, -2, -3) hold ≥ 4.5:1; lines and fills are non-text.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Media ink ramp — white, one channel per step (extends --on-solid). */
+  --on-solid-2: rgb(255 255 255 / 0.8); /* secondary ink */
+  --on-solid-3: rgb(255 255 255 / 0.6); /* tertiary / meta ink */
+  --on-solid-line: rgb(255 255 255 / 0.25); /* hairlines / borders on media */
+  --on-solid-fill: rgb(255 255 255 / 0.1); /* subtle control fill at rest */
+  --on-solid-fill-hover: rgb(255 255 255 / 0.15); /* hover / pressed fill */
+
+  /* Media scrims — the dark surface the ink sits on. */
+  --media-scrim-strong: rgb(0 0 0 / 0.86);
+  --media-scrim: rgb(0 0 0 / 0.74);
+  --media-scrim-soft: rgb(0 0 0 / 0.44);
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme.
+   NOTE: keep this block in sync with the prefers-color-scheme fallback below.
+   -------------------------------------------------------------------------- */
+.dark,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Content palette */
+  --c-neutral: #696e77; /* slate 9 */
+  --c-slate: #777b84; /* slate 10 */
+  --c-indigo: #3e63dd; /* indigo 9 */
+  --c-green: #30a46c; /* green 9 */
+  --c-yellow: #ffc53d; /* amber 9 */
+  --c-orange: #ffd60a; /* amber 10 */
+  --c-red: #e5484d; /* red 9 */
+
+  /* WHOOP data palette (dark) */
+  --whoop-recovery-high: #16ec06;
+  --whoop-recovery-medium: #ffde00;
+  --whoop-recovery-low: #ff0026;
+  --whoop-strain: #0093e7;
+  --whoop-zone-0: #2a3a43;
+  --whoop-zone-1: #356073;
+  --whoop-zone-2: #3f87a6;
+  --whoop-zone-3: #38a0cc;
+  --whoop-zone-4: #0093e7;
+  --whoop-zone-5: #62bcf2;
+  --whoop-stage-light: #7ba1bb;
+  --whoop-stage-sws: #4e7e9c;
+  --whoop-stage-rem: #9bc8e9;
+  --whoop-stage-awake: #4a555c;
+  --whoop-stage-need: #00f19f;
+
+  /* Status */
+  --status-backlog: #696e77; /* slate 9 */
+  --status-todo: #b0b4ba; /* slate 11 */
+  --status-in-progress: #ffc53d; /* amber 9 */
+  --status-in-progress-foreground: #111111;
+  --status-done: #3e63dd; /* indigo 9 */
+  --status-done-foreground: #ffffff;
+  --status-canceled: #696e77; /* slate 9 */
+
+  /* Callout status scales — Radix steps: fill 3, border 6, icon 11, text 12. */
+  --callout-info-bg: #182449; /* indigo 3 */
+  --callout-info-border: #304384; /* indigo 6 */
+  --callout-info-icon: #9eb1ff; /* indigo 11 */
+  --callout-info-text: #d6e1ff; /* indigo 12 */
+  --callout-success-bg: #132d21; /* green 3 */
+  --callout-success-border: #20573e; /* green 6 */
+  --callout-success-icon: #3dd68c; /* green 11 */
+  --callout-success-text: #b1f1cb; /* green 12 */
+  --callout-warning-bg: #302008; /* amber 3 */
+  --callout-warning-border: #5c3d05; /* amber 6 */
+  --callout-warning-icon: #ffca16; /* amber 11 */
+  --callout-warning-text: #ffe7b3; /* amber 12 */
+  --callout-danger-bg: #3b1219; /* red 3 */
+  --callout-danger-border: #72232d; /* red 6 */
+  --callout-danger-icon: #ff9592; /* red 11 */
+  --callout-danger-text: #ffd1d9; /* red 12 */
+  --callout-note-bg: #212225; /* slate 3 */
+  --callout-note-border: #363a3f; /* slate 6 */
+  --callout-note-icon: #b0b4ba; /* slate 11 */
+  --callout-note-text: #edeef0; /* slate 12 */
+
+  /* Priority */
+  --priority-urgent: #ffc53d; /* amber 9 */
+  --priority-bar-on: #696e77; /* slate 9 */
+  --priority-bar-off: #363a3f; /* slate 6 */
+
+  /* Due dates */
+  --due-overdue: #e5484d; /* red 9 */
+  --due-soon: #ffc53d; /* amber 9 */
+  --due-normal: #696e77; /* slate 9 */
+
+  /* Misc semantic */
+  --label-dot: #3e63dd; /* indigo 9 */
+  --avatar: #3e63dd; /* indigo 9 */
+  --success: #30a46c; /* green 9 */
+  --success-foreground: #111111;
+  --danger-foreground: #111111;
+  --info-foreground: #ffffff;
+  --on-solid: #ffffff;
+
+  /* Charts */
+  --chart-1: #9eb1ff; /* indigo 11 */
+  --chart-2: #ffc53d; /* amber 9 */
+  --chart-3: #12a594; /* teal 9 */
+  --chart-4: #ff92ad; /* crimson 11 */
+  --chart-5: #46a758; /* grass 9 */
+  --chart-6: #7d66d9; /* violet 10 */
+  --chart-7: #ff801f; /* orange 10 */
+  --chart-8: #00a2c7; /* cyan 9 */
+
+  /* Surfaces */
+  --window: #111113; /* slate 1 */
+  --panel: #18191b; /* slate 2 */
+  --band: #212225; /* slate 3 */
+  --raised: #212225; /* slate 3: input / composer / code block / board card */
+  --row-hover: #ddeaf814; /* slate A3 */
+  --nav-hover: #ddeaf814; /* slate A3 */
+  --control: #212225; /* slate 3 */
+  --control-hover: #272a2d; /* slate 4 */
+  --floating: #212225; /* slate 3 */
+  --select: #272a2d; /* slate 4 */
+  --nav-active: #d3edf81d; /* slate A4 */
+  --highlight: #d3edf81d; /* slate A4 */
+  --selected: #3566ff57; /* indigo A4 */
+  --sunken: #111113; /* slate 1 */
+  --emoji-panel: #212225; /* slate 3 */
+
+  /* Text ladder */
+  --fg-1: #edeef0; /* slate 12 */
+  --fg-2: #b0b4ba; /* slate 11 */
+  --fg-3: #b0b4ba; /* slate 11 */
+  --fg-4: #b0b4ba; /* slate 11 */
+  --fg-nav: #b0b4ba; /* slate 11 */
+  --fg-icon: #b0b4ba; /* slate 11 */
+
+  /* Border ladder, 0.5px hairlines */
+  --line-panel: #363a3f; /* slate 6 */
+  --line-chip: #363a3f; /* slate 6 */
+  --line-block: #363a3f; /* slate 6: fields match the outline button */
+  --line-table: #363a3f; /* slate 6 */
+  --line-floating: #43484e; /* slate 7 */
+  --line-inline: #5a6169; /* slate 8 */
+
+  /* Scrollbar thumb */
+  --scrollbar-thumb: #696e77; /* slate 9 */
+
+  /* Toggle-off track */
+  --toggle-off-track: #696e77; /* slate 9 */
+
+  /* Inline-comment highlight */
+  --comment-highlight: lch(32.3 31.3 86);
+
+  /* Code syntax — Radix dark steps */
+  --syntax-keyword: #9eb1ff; /* indigo 11 */
+  --syntax-function: #70b8ff; /* blue 11 */
+  --syntax-string: #b1f1cb; /* green 12 */
+  --syntax-plain: #edeef0; /* slate 12 */
+  --syntax-comment: #b0b4ba; /* slate 11 */
+  --syntax-number: #ffe7b3; /* amber 12 */
+  --syntax-punctuation: #b0b4ba; /* slate 11 */
+  --syntax-variable: #b0b4ba; /* slate 11 */
+  --syntax-type: #9eb1ff; /* indigo 11 */
+
+  /* Elevation */
+  --elev-panel: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+  --elev-button: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+  --elev-menu: 0 3px 8px rgb(0 0 0 / 0.125), 0 2px 5px rgb(0 0 0 / 0.125),
+    0 1px 1px rgb(0 0 0 / 0.125);
+  --elev-modal: 0 1px 1px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.1),
+    0 8px 16px rgb(0 0 0 / 0.1), 0 16px 32px rgb(0 0 0 / 0.1),
+    0 4px 40px rgb(0 0 0 / 0.1);
+  --elev-inline: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+
+  /* Brand primary: Indigo 9 with white text */
+  --primary: #3e63dd; /* indigo 9 */
+  --primary-foreground: #ffffff;
+  --primary-hover: oklch(0.5741 0.1758 269.3); /* indigo 10 */
+  --primary-pressed: oklch(0.5709 0.1138 273.02); /* indigo 11 */
+
+  /* Focus ring and link */
+  --ring: #3e63dd; /* indigo 9, same as primary */
+  --link: #9eb1ff; /* indigo 11 */
+
+  /* Destructive */
+  --destructive: #e5484d; /* red 9 */
+
+  /* Thumb edge (switch + slider knobs) */
+  --thumb-ring: #696e77; /* slate 9 */
+
+  /* Modal scrim: 40% black in dark (was dark:bg-black/40) */
+  --overlay: rgb(0 0 0 / 0.4);
+}
+
+/* System-dark fallback before the theme script sets data-theme/.dark —
+   same mechanism and same literals as the dark block above (keep in sync). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.dark) {
+    color-scheme: dark;
+
+    --c-neutral: #696e77;
+    --c-slate: #777b84;
+    --c-indigo: #3e63dd;
+    --c-green: #30a46c;
+    --c-yellow: #ffc53d;
+    --c-orange: #ffd60a;
+    --c-red: #e5484d;
+
+    --whoop-recovery-high: #16ec06;
+    --whoop-recovery-medium: #ffde00;
+    --whoop-recovery-low: #ff0026;
+    --whoop-strain: #0093e7;
+    --whoop-zone-0: #2a3a43;
+    --whoop-zone-1: #356073;
+    --whoop-zone-2: #3f87a6;
+    --whoop-zone-3: #38a0cc;
+    --whoop-zone-4: #0093e7;
+    --whoop-zone-5: #62bcf2;
+    --whoop-stage-light: #7ba1bb;
+    --whoop-stage-sws: #4e7e9c;
+    --whoop-stage-rem: #9bc8e9;
+    --whoop-stage-awake: #4a555c;
+    --whoop-stage-need: #00f19f;
+
+    --status-backlog: #696e77;
+    --status-todo: #b0b4ba;
+    --status-in-progress: #ffc53d;
+    --status-in-progress-foreground: #111111;
+    --status-done: #3e63dd;
+    --status-done-foreground: #ffffff;
+    --status-canceled: #696e77;
+
+    /* Callout status scales — Radix steps: fill 3, border 6, icon 11, text 12. */
+    --callout-info-bg: #182449;
+    --callout-info-border: #304384;
+    --callout-info-icon: #9eb1ff;
+    --callout-info-text: #d6e1ff;
+    --callout-success-bg: #132d21;
+    --callout-success-border: #20573e;
+    --callout-success-icon: #3dd68c;
+    --callout-success-text: #b1f1cb;
+    --callout-warning-bg: #302008;
+    --callout-warning-border: #5c3d05;
+    --callout-warning-icon: #ffca16;
+    --callout-warning-text: #ffe7b3;
+    --callout-danger-bg: #3b1219;
+    --callout-danger-border: #72232d;
+    --callout-danger-icon: #ff9592;
+    --callout-danger-text: #ffd1d9;
+    --callout-note-bg: #212225;
+    --callout-note-border: #363a3f;
+    --callout-note-icon: #b0b4ba;
+    --callout-note-text: #edeef0;
+
+    --priority-urgent: #ffc53d;
+    --priority-bar-on: #696e77;
+    --priority-bar-off: #363a3f;
+
+    --due-overdue: #e5484d;
+    --due-soon: #ffc53d;
+    --due-normal: #696e77;
+
+    --label-dot: #3e63dd;
+    --avatar: #3e63dd;
+    --success: #30a46c;
+    --success-foreground: #111111;
+    --danger-foreground: #111111;
+    --info-foreground: #ffffff;
+    --on-solid: #ffffff;
+
+    --chart-1: #9eb1ff;
+    --chart-2: #ffc53d;
+    --chart-3: #12a594;
+    --chart-4: #ff92ad;
+    --chart-5: #46a758;
+    --chart-6: #7d66d9;
+    --chart-7: #ff801f;
+    --chart-8: #00a2c7;
+
+    --window: #111113;
+    --panel: #18191b;
+    --band: #212225;
+    --raised: #212225;
+    --row-hover: #ddeaf814;
+    --nav-hover: #ddeaf814;
+    --control: #212225;
+    --control-hover: #272a2d;
+    --floating: #212225;
+    --select: #272a2d;
+    --nav-active: #d3edf81d;
+    --highlight: #d3edf81d;
+    --selected: #3566ff57;
+    --sunken: #111113;
+    --emoji-panel: #212225;
+
+    --fg-1: #edeef0;
+    --fg-2: #b0b4ba;
+    --fg-3: #b0b4ba;
+    --fg-4: #b0b4ba;
+    --fg-nav: #b0b4ba;
+    --fg-icon: #b0b4ba;
+
+    --line-panel: #363a3f;
+    --line-chip: #363a3f;
+    --line-block: #363a3f;
+    --line-table: #363a3f;
+    --line-floating: #43484e;
+    --line-inline: #5a6169;
+
+    --scrollbar-thumb: #696e77;
+    --toggle-off-track: #696e77;
+    --comment-highlight: lch(32.3 31.3 86);
+
+    --syntax-keyword: #9eb1ff;
+    --syntax-function: #70b8ff;
+    --syntax-string: #b1f1cb;
+    --syntax-plain: #edeef0;
+    --syntax-comment: #b0b4ba;
+    --syntax-number: #ffe7b3;
+    --syntax-punctuation: #b0b4ba;
+    --syntax-variable: #b0b4ba;
+    --syntax-type: #9eb1ff;
+
+    --elev-panel: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+    --elev-button: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+    --elev-menu: 0 3px 8px rgb(0 0 0 / 0.125), 0 2px 5px rgb(0 0 0 / 0.125),
+      0 1px 1px rgb(0 0 0 / 0.125);
+    --elev-modal: 0 1px 1px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.1),
+      0 8px 16px rgb(0 0 0 / 0.1), 0 16px 32px rgb(0 0 0 / 0.1),
+      0 4px 40px rgb(0 0 0 / 0.1);
+    --elev-inline: 0 0.5px 1px 1px rgb(0 0 0 / 0.3);
+
+    --primary: #3e63dd;
+    --primary-foreground: #ffffff;
+    --primary-hover: oklch(0.5741 0.1758 269.3);
+    --primary-pressed: oklch(0.5709 0.1138 273.02);
+
+    --ring: #3e63dd;
+    --link: #9eb1ff;
+
+    --destructive: #e5484d;
+    --thumb-ring: #696e77;
+    --overlay: rgb(0 0 0 / 0.4);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Theme-independent literals: hairline, control heights, layout, motion
+   -------------------------------------------------------------------------- */
+:root {
+  /* Hairline (0.5px borders) */
+  --hairline: 0.5px;
+
+  /* Reserved for a CSS-ring spinner (the current spinner is a stroked SVG
+     arc, so it has no CSS corner to round). Emitted here, not @theme, so it
+     exists whether or not a component references it yet. */
+  --radius-spinner: 4px;
+
+  /* Control heights */
+  --h-chip: 24px; /* small chips, breadcrumbs */
+  --h-toolbar: 26px; /* editor toolbar */
+  --h-control: 28px; /* default: header / tab / icon buttons */
+  --h-select: 30px; /* selects */
+  --h-control-lg: 32px; /* settings / page pills, doc-icon button */
+  --h-header: 44px; /* app header */
+  --h-row: 44px; /* issue row */
+  --h-row-lg: 48px; /* doc / project row */
+  --h-group: 36px; /* group header row */
+
+  /* Layout */
+  --panel-inset: 8px;
+  --measure: 805px; /* content column width */
+
+  /* Motion durations */
+  --dur-instant: 0ms;
+  --dur-quick: 100ms;
+  --dur-hover-out: 150ms; /* hover fades out in 150ms (in is instant) */
+  --dur-regular: 250ms;
+  --dur-slow: 350ms;
+  --dur-pop-in: 90ms; /* floating surfaces: open ≈45–90ms */
+  --dur-pop-out: 130ms; /* close ≈130ms */
+  --dur-toast: 400ms;
+  --dur-dialog-backdrop-out: 280ms;
+  --dur-dialog-out: 300ms;
+  --dur-indeterminate: 1400ms; /* progress indeterminate sweep */
+
+  /* Exact dialog-exit springs */
+  --spring-backdrop: linear(
+    0,
+    0.0727 3.7%,
+    0.1427 7.4%,
+    0.2099 11.1%,
+    0.2743 14.8%,
+    0.3361 18.5%,
+    0.3951 22.2%,
+    0.4513 25.9%,
+    0.5048 29.6%,
+    0.5556 33.3%,
+    0.6036 37%,
+    0.6488 40.7%,
+    0.6914 44.4%,
+    0.7311 48.1%,
+    0.7682 51.9%,
+    0.8025 55.6%,
+    0.834 59.3%,
+    0.8628 63%,
+    0.8889 66.7%,
+    0.9122 70.4%,
+    0.9328 74.1%,
+    0.9506 77.8%,
+    0.9657 81.5%,
+    0.9781 85.2%,
+    0.9877 88.9%,
+    0.9945 92.6%,
+    0.9986 96.3%,
+    1
+  );
+  --spring-dialog: linear(
+    0,
+    0.0411 3.45%,
+    0.1342 6.9%,
+    0.2478 10.3%,
+    0.3638 13.8%,
+    0.4725 17.2%,
+    0.5692 20.7%,
+    0.6524 24.1%,
+    0.7222 27.6%,
+    0.7798 31%,
+    0.8267 34.5%,
+    0.8644 37.9%,
+    0.8944 41.4%,
+    0.9181 44.8%,
+    0.9367 48.3%,
+    0.9513 51.7%,
+    0.9626 55.2%,
+    0.9714 58.6%,
+    0.9782 62.1%,
+    0.9834 65.5%,
+    0.9874 69%,
+    0.9927 75.9%,
+    0.9945 79.3%,
+    0.9959 82.8%,
+    0.9969 86.2%,
+    0.9976 89.7%,
+    0.9982 93.1%,
+    0.9987 96.6%,
+    1
+  );
+
+  /* Text selection — fg-1 at low alpha */
+  --selection-bg: color-mix(in oklab, var(--fg-1) 22%, transparent);
+
+  /* Card ring shadow — theme-independent */
+  --elev-card-ring: 0 0 0 0.5px lch(100 0 0 / 0.083), 0 0.5px 1px rgb(0 0 0 / 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   shadcn variable mapping → role tokens.
+   Declared once on :root: theming always happens on the html element, so the
+   var() indirection resolves against whichever theme block applies there.
+   -------------------------------------------------------------------------- */
+:root {
+  --background: var(--panel);
+  --foreground: var(--fg-2); /* body copy; headings use fg-1 */
+  --card: var(--raised);
+  --card-foreground: var(--fg-2);
+  --popover: var(--floating);
+  --popover-foreground: var(--fg-2);
+  --secondary: var(--control);
+  --secondary-foreground: var(--fg-2);
+  --muted: var(--band);
+  --muted-foreground: var(--fg-3);
+  --accent: var(--control-hover); /* shadcn accent = hover/highlight fill */
+  --accent-foreground: var(--fg-1);
+  --border: var(--line-chip);
+  --input: var(--line-block);
+
+  /* Thumb fills (switch and slider knobs). Both are white in every theme;
+     theme tokens above provide the 0.5px edge (--thumb-ring). */
+  --switch-thumb: #ffffff;
+  --slider-thumb: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Legacy aliases — old names kept working, pointing at the new tokens
+   (--bg/--fg/--line are used across the site chrome, Template and typeset).
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: var(--background);
+  --fg: var(--foreground);
+  --fg-muted: var(--muted-foreground);
+  --line: var(--border);
+  --surface-2: var(--muted);
+  --typeset-muted: var(--fg-muted);
+  --typeset-rule: var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   Tailwind theme tokens — static values (emitted as CSS vars + utilities)
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Radius by object kind, derived from --radius: 10px */
+  --radius-check: 4px; /* checkboxes */
+  --radius-xs: 4px; /* tiny controls inside content */
+  --radius-sm: 6px; /* content blocks: code, tables, popovers */
+  --radius-md: 8px; /* the workhorse: rows, cards, selects, tooltips */
+  --radius-lg: 10px; /* slash menu, settings popovers, switcher */
+  --radius-xl: 14px; /* floating surfaces with shadows, content panel */
+  --radius-hero: 18px; /* new-issue modal only */
+  --radius-pill: 8px; /* scrollbar thumb and legacy pill consumers */
+
+  /* Action corners by control height — actions follow their height */
+  --radius-action-20: 6px; /* 20–24px actions: tiny icon buttons, switches */
+  --radius-action-24: 6px; /* 24px actions: xs buttons, chips-as-buttons */
+  --radius-action-28: 8px; /* 28px actions: default buttons, tabs, toggles */
+  --radius-action-32: 10px; /* 32px actions: large buttons */
+  --radius-chip: 6px; /* badges, label/due chips, context chips */
+
+  /* Non-action shapes — each its own role. Nothing is fully round except
+     radio buttons. */
+  --radius-switch-track: 6px; /* switch track (20/14h) */
+  --radius-switch-thumb: 4px; /* switch thumb (16/12px) */
+  --radius-radio: 9999px; /* radio circle + inner dot — always round */
+  --radius-slider-track: 1px; /* slider bar (4px) */
+  --radius-slider-thumb: 4px; /* slider thumb (14px) */
+  --radius-progress: 1px; /* progress bar (4px) */
+  --radius-avatar: 6px; /* 16–32px avatars */
+  --radius-avatar-badge: 2px; /* presence dot on an avatar */
+  --radius-dot: 2px; /* 4–8px status/label/unread dots */
+  --radius-scrollbar: 2px; /* scrollbar thumb */
+  --radius-resize-rail: 1px; /* resize rails, drag handles, grabbers */
+  --radius-toolbar: 8px; /* floating pill action bars */
+  --radius-swatch: 2px; /* chart legend swatches */
+  --radius-keycap: 4px; /* 17–21px keycaps */
+  --radius-keycap-tight: 3px; /* 21×20 keycap in the command pickers */
+  --radius-skeleton: 4px; /* skeleton bars/cards */
+
+  /* Derived inner radii — nested corners follow the scale (clamped ≥ 2px) so
+     outer/padding relationships hold. Values are baked for base radius 10px:
+     xl 14 − 6, lg 10 − 1, chip 6 − 6. */
+  --radius-menu-item: 8px; /* item in a p-1.5 menu */
+  --radius-card-row: 9px; /* row inside a bordered card */
+  --radius-chip-media: 2px; /* thumb inside a chip */
+
+  /* Named container roles outside the scale */
+  --radius-empty: 12px; /* empty-state container */
+  --radius-bubble: 10px; /* chat bubble */
+  --radius-2xl: 16px; /* legacy compatibility */
+
+  /* Type scale — UI density. text-sm (13px/20) is the UI default; body copy
+     stays 15px/24 (text-base). lg+ keep Tailwind's defaults. */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 15px;
+  --text-base--line-height: 24px;
+
+  /* UI weight (base 450; Geist Variable supports it) */
+  --font-weight-ui: 450;
+
+  /* Letter-spacing: negative tracking only on large/body text */
+  --tracking-display: -0.16px; /* detail titles: 24/600 */
+  --tracking-body: -0.1px; /* 15px body / editor */
+
+  /* Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-overshoot: cubic-bezier(0.45, 1.45, 0.8, 1);
+  --ease-pop: cubic-bezier(0.2, 0.8, 0.2, 1); /* critically damped approximation */
+}
+
+/* --------------------------------------------------------------------------
+   Tailwind theme tokens — values that reference other vars (@theme inline)
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Surfaces → color utilities (bg-*, text-*, border-*, ring-*) */
+  --color-window: var(--window);
+  --color-panel: var(--panel);
+  --color-band: var(--band);
+  --color-raised: var(--raised);
+  --color-row-hover: var(--row-hover);
+  --color-nav-hover: var(--nav-hover);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-floating: var(--floating);
+  --color-select: var(--select);
+  --color-nav-active: var(--nav-active);
+  --color-highlight: var(--highlight);
+  --color-selected: var(--selected);
+  --color-sunken: var(--sunken);
+  --color-emoji-panel: var(--emoji-panel);
+
+  /* Text roles */
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-fg-nav: var(--fg-nav);
+  --color-fg-icon: var(--fg-icon);
+
+  /* Border roles */
+  --color-line-panel: var(--line-panel);
+  --color-line-chip: var(--line-chip);
+  --color-line-block: var(--line-block);
+  --color-line-table: var(--line-table);
+  --color-line-floating: var(--line-floating);
+  --color-line-inline: var(--line-inline);
+
+  /* Misc theme-switched colours */
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-toggle-off-track: var(--toggle-off-track);
+  --color-comment-highlight: var(--comment-highlight);
+
+  /* Content palette + status / priority / due / semantic */
+  --color-c-neutral: var(--c-neutral);
+  --color-c-slate: var(--c-slate);
+  --color-c-indigo: var(--c-indigo);
+  --color-c-cyan: var(--c-cyan);
+  --color-c-green: var(--c-green);
+  --color-c-yellow: var(--c-yellow);
+  --color-c-orange: var(--c-orange);
+  --color-c-pink: var(--c-pink);
+  --color-c-red: var(--c-red);
+  --color-whoop-recovery-high: var(--whoop-recovery-high);
+  --color-whoop-recovery-medium: var(--whoop-recovery-medium);
+  --color-whoop-recovery-low: var(--whoop-recovery-low);
+  --color-whoop-strain: var(--whoop-strain);
+  --color-whoop-zone-0: var(--whoop-zone-0);
+  --color-whoop-zone-1: var(--whoop-zone-1);
+  --color-whoop-zone-2: var(--whoop-zone-2);
+  --color-whoop-zone-3: var(--whoop-zone-3);
+  --color-whoop-zone-4: var(--whoop-zone-4);
+  --color-whoop-zone-5: var(--whoop-zone-5);
+  --color-whoop-stage-light: var(--whoop-stage-light);
+  --color-whoop-stage-sws: var(--whoop-stage-sws);
+  --color-whoop-stage-rem: var(--whoop-stage-rem);
+  --color-whoop-stage-awake: var(--whoop-stage-awake);
+  --color-whoop-stage-need: var(--whoop-stage-need);
+  --color-status-backlog: var(--status-backlog);
+  --color-status-todo: var(--status-todo);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-done: var(--status-done);
+  --color-status-canceled: var(--status-canceled);
+  --color-priority-urgent: var(--priority-urgent);
+  --color-priority-bar-on: var(--priority-bar-on);
+  --color-priority-bar-off: var(--priority-bar-off);
+  --color-due-overdue: var(--due-overdue);
+  --color-due-soon: var(--due-soon);
+  --color-due-normal: var(--due-normal);
+  --color-label-dot: var(--label-dot);
+  --color-avatar: var(--avatar);
+  --color-success: var(--success);
+  --color-on-solid: var(--on-solid);
+  --color-on-solid-2: var(--on-solid-2);
+  --color-on-solid-3: var(--on-solid-3);
+  --color-on-solid-line: var(--on-solid-line);
+  --color-on-solid-fill: var(--on-solid-fill);
+  --color-on-solid-fill-hover: var(--on-solid-fill-hover);
+  --color-overlay: var(--overlay);
+  --color-media-scrim-strong: var(--media-scrim-strong);
+  --color-media-scrim: var(--media-scrim);
+  --color-media-scrim-soft: var(--media-scrim-soft);
+
+  /* Code syntax (Shiki theme input) */
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-function: var(--syntax-function);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-plain: var(--syntax-plain);
+  --color-syntax-comment: var(--syntax-comment);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-punctuation: var(--syntax-punctuation);
+  --color-syntax-variable: var(--syntax-variable);
+  --color-syntax-type: var(--syntax-type);
+
+  /* Elevation → shadow-* utilities (raw values in --elev-*) */
+  --shadow-panel: var(--elev-panel);
+  --shadow-button: var(--elev-button);
+  --shadow-menu: var(--elev-menu);
+  --shadow-modal: var(--elev-modal);
+  --shadow-inline: var(--elev-inline);
+  --shadow-card-ring: var(--elev-card-ring);
+
+  /* Motion → duration-* utilities */
+  --transition-duration-instant: var(--dur-instant);
+  --transition-duration-quick: var(--dur-quick);
+  --transition-duration-hover-out: var(--dur-hover-out);
+  --transition-duration-regular: var(--dur-regular);
+  --transition-duration-slow: var(--dur-slow);
+  --transition-duration-pop-in: var(--dur-pop-in);
+  --transition-duration-pop-out: var(--dur-pop-out);
+  --transition-duration-toast: var(--dur-toast);
+  --transition-duration-dialog-backdrop-out: var(--dur-dialog-backdrop-out);
+  --transition-duration-dialog-out: var(--dur-dialog-out);
+
+  /* Spring easings → ease-* utilities (raw linear() strings in --spring-*) */
+  --ease-spring-backdrop: var(--spring-backdrop);
+  --ease-spring-dialog: var(--spring-dialog);
+
+  /* Control heights / layout → spacing utilities (h-*, w-*, p-*, gap-*, …) */
+  --spacing-chip: var(--h-chip);
+  --spacing-toolbar: var(--h-toolbar);
+  --spacing-control: var(--h-control);
+  --spacing-control-lg: var(--h-control-lg);
+  --spacing-select: var(--h-select);
+  --spacing-header: var(--h-header);
+  --spacing-row: var(--h-row);
+  --spacing-row-lg: var(--h-row-lg);
+  --spacing-group: var(--h-group);
+  --spacing-panel-inset: var(--panel-inset);
+
+  /* Content measure → max-w-measure / w-measure / min-w-measure */
+  --container-measure: var(--measure);
+
+  /* Animations (keyframes defined below) */
+  --animate-pop-in: pop-in var(--dur-pop-in) var(--ease-pop) both;
+  --animate-pop-out: pop-out var(--dur-pop-out) cubic-bezier(0.7, 0, 0.84, 0) both;
+  --animate-toast-in: toast-in var(--dur-toast) ease both;
+  --animate-dialog-in: dialog-in var(--dur-regular) var(--ease-out-expo) both;
+  --animate-progress-indeterminate: progress-indeterminate var(--dur-indeterminate) linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* opacity decays exponentially (τ≈27ms), scale snaps toward .98 */
+@keyframes pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Indeterminate progress: a half-width segment sweeps left→right off both
+   edges, so the loop restart is invisible. Reduced motion zeroes the
+   duration; the component swaps in a static full-width bar instead. */
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: zero out durations and movement
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-quick: 0ms;
+    --dur-hover-out: 0ms;
+    --dur-regular: 0ms;
+    --dur-slow: 0ms;
+    --dur-pop-in: 0ms;
+    --dur-pop-out: 0ms;
+    --dur-toast: 0ms;
+    --dur-dialog-backdrop-out: 0ms;
+    --dur-dialog-out: 0ms;
+    --dur-indeterminate: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

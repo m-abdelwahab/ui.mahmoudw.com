@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sample track artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1c1f"/>
+      <stop offset="1" stop-color="#3a3a42"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b8b96"/>
+      <stop offset="1" stop-color="#e8e8ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path stroke-width="10" d="M56 200c18-52 36-52 54 0s36 52 54 0 36-52 54 0 36 52 54 0 36-52 54 0"/>
+    <path stroke-width="4" opacity=".45" d="M56 260c18-30 36-30 54 0s36 30 54 0 36-30 54 0 36 30 54 0 36-30 54 0"/>
+  </g>
+  <text x="56" y="330" fill="#f2f2f5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="600">Sample tone</text>
+  <text x="56" y="360" fill="#a9a9b4" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18">Mahmoud Learns · media lab</text>
+</svg>

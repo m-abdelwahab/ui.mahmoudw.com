@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-pill",
+  "title": "Property Pill",
+  "description": "Property Pill app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/property-pill.tsx",
+      "content": "import type { ComponentProps } from \"react\"\nimport { cn } from \"cn\"\n\nexport interface PropertyPillProps extends ComponentProps<\"button\"> {\n  /** 14px icon slot (status/priority glyphs bring their own colour). */\n  icon?: React.ReactNode\n  /** Highlights the pill while its picker is open. */\n  open?: boolean\n}\n\n/**\n * 28h property pill: transparent, icon 14 + 13/500 fg-2 label,\n * pl-1.5 pr-2.5 gap-1.5; hover bg-control-hover + text lift;\n * `open` / aria-expanded highlight.\n */\nexport function PropertyPill({\n  icon,\n  open,\n  className,\n  children,\n  type = \"button\",\n  ...props\n}: PropertyPillProps) {\n  return (\n    <button\n      type={type}\n      data-slot=\"property-pill\"\n      data-open={open || undefined}\n      className={cn(\n        \"inline-flex h-control max-w-full shrink-0 items-center gap-1.5 rounded-action-28 pr-2.5 pl-1.5 text-left text-sm font-medium text-fg-2 transition-colors duration-hover-out outline-none select-none hover:bg-control-hover hover:text-fg-1 hover:duration-instant active:duration-instant active:bg-control-hover focus-visible:outline-1 focus-visible:outline-ring focus-visible:outline-offset-1 aria-expanded:bg-control-hover aria-expanded:text-fg-1 data-open:bg-control-hover data-open:text-fg-1\",\n        className\n      )}\n      {...props}\n    >\n      {icon ? <span className=\"flex shrink-0 [&_svg]:size-3.5\">{icon}</span> : null}\n      <span className=\"min-w-0 truncate\">{children}</span>\n    </button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/property-pill.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

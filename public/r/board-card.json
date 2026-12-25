@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "board-card",
+  "title": "Board Card",
+  "description": "Board Card app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/date.json",
+    "https://ui.mahmoudw.com/r/demo-issues.json",
+    "https://ui.mahmoudw.com/r/due-chip.json",
+    "https://ui.mahmoudw.com/r/identifier-text.json",
+    "https://ui.mahmoudw.com/r/issue-avatar.json",
+    "https://ui.mahmoudw.com/r/label-chip.json",
+    "https://ui.mahmoudw.com/r/status-icon.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/board-card.tsx",
+      "content": "import { cn } from \"cn\"\n\nimport { formatDay } from \"#/components/app/date\"\nimport { DueChip } from \"#/components/app/due-chip\"\nimport { IdentifierText } from \"#/components/app/identifier-text\"\nimport { IssueAvatar, IssueAvatarPlaceholder } from \"#/components/app/issue-avatar\"\nimport { LabelChip } from \"#/components/app/label-chip\"\nimport { StatusIcon } from \"#/components/app/status-icon\"\nimport type { Issue } from \"#/demo/issues\"\n\nexport interface BoardCardProps {\n  issue: Issue\n  onClick?: (issue: Issue) => void\n  className?: string\n}\n\n/**\n * 322-wide board card: rounded-md, bg-raised, shadow-card-ring (no border),\n * hover one rung lighter. Rows: identifier + avatar · status + 2-line title ·\n * chips · \"Created …\" footer. p-3 / gap-2.\n */\nexport function BoardCard({ issue, onClick, className }: BoardCardProps) {\n  return (\n    <article\n      data-slot=\"board-card\"\n      onClick={onClick ? () => onClick(issue) : undefined}\n      className={cn(\n        \"flex w-[322px] max-w-full cursor-default flex-col gap-2 rounded-card-row bg-raised p-3 shadow-card-ring outline-none transition-colors duration-hover-out hover:bg-row-hover hover:duration-instant focus-visible:outline-1 focus-visible:outline-ring\",\n        onClick && \"cursor-pointer\",\n        className\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <IdentifierText>{issue.identifier}</IdentifierText>\n        {issue.assignee ? (\n          <IssueAvatar user={issue.assignee} />\n        ) : (\n          <IssueAvatarPlaceholder />\n        )}\n      </div>\n\n      <div className=\"flex items-start gap-2\">\n        <StatusIcon status={issue.status} className=\"mt-0.5\" />\n        <span className=\"line-clamp-2 text-sm font-medium text-fg-1\">\n          {issue.title}\n        </span>\n      </div>\n\n      {(issue.labels.length > 0 || issue.dueDate) && (\n        <div className=\"flex flex-wrap items-center gap-1\">\n          {issue.labels.map((label) => (\n            <LabelChip key={label.name} label={label} />\n          ))}\n          {issue.dueDate && <DueChip date={issue.dueDate} />}\n        </div>\n      )}\n\n      <div className=\"text-xs font-ui text-fg-3\">\n        Created {formatDay(issue.createdAt)}\n      </div>\n    </article>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/board-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

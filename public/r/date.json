@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date",
+  "title": "Date",
+  "description": "Date app composition.",
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/demo-issues.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/date.ts",
+      "content": "import type { Issue } from \"#/demo/issues\"\n\nconst dayFormat = new Intl.DateTimeFormat(\"en-US\", {\n  month: \"short\",\n  day: \"numeric\",\n})\n\n/** \"Nov 21\" — Short date used in rows, chips and board footers. */\nexport function formatDay(date: string | Date): string {\n  return dayFormat.format(new Date(date))\n}\n\nexport type DueTone = \"overdue\" | \"soon\" | \"normal\"\n\n/**\n * Overdue = before today; soon = within the next 7 days (the app rule);\n * everything else normal.\n */\nexport function dueTone(date: string | Date): DueTone {\n  const target = new Date(date)\n  const today = new Date()\n  today.setHours(0, 0, 0, 0)\n  const soon = new Date(today)\n  soon.setDate(soon.getDate() + 7)\n  if (target < today) return \"overdue\"\n  if (target <= soon) return \"soon\"\n  return \"normal\"\n}\n\nexport function issueDueTone(issue: Issue): DueTone | null {\n  return issue.dueDate ? dueTone(issue.dueDate) : null\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/date.ts"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-chip",
+  "title": "Label Chip",
+  "description": "Label Chip app composition.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/demo-issues.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/label-chip.tsx",
+      "content": "import { cn } from \"cn\"\n\nimport type { IssueLabel } from \"#/demo/issues\"\n\nexport interface LabelChipProps {\n  label: IssueLabel\n  className?: string\n}\n\n/**\n * h-6 pill: 0.5px line-chip border, 8px coloured dot, 12/450 text,\n * px-2 / gap-1.5, hover bg-control-hover.\n */\nexport function LabelChip({ label, className }: LabelChipProps) {\n  return (\n    <span\n      data-slot=\"label-chip\"\n      className={cn(\n        \"group/chip inline-flex h-chip shrink-0 cursor-default items-center gap-1.5 rounded-chip border-[0.5px] border-line-chip px-2 transition-colors duration-hover-out hover:bg-control-hover hover:duration-instant\",\n        className\n      )}\n    >\n      <span\n        className=\"size-2 shrink-0 rounded-dot\"\n        style={{ backgroundColor: label.color }}\n      />\n      <span className=\"truncate text-xs font-ui text-fg-2\">{label.name}</span>\n    </span>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/label-chip.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

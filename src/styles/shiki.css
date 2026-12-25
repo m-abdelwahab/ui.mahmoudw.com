@@ -1,0 +1,121 @@
+/*
+ * Shiki CSS-variables theme → --syntax-* tokens, plus code-block line chrome.
+ *
+ * At build time Shiki colours code with `var(--shiki-*)` (see
+ * createCssVariablesTheme in vite.config.ts, variablePrefix '--shiki-').
+ * The mappings below point those at our --syntax-* tokens (src/styles/
+ * tokens.css, light values derived, dark values from spec §2.5).
+ *
+ * Imported by the article layout component (NOT styles.css).
+ */
+
+:root {
+  /* Base. */
+  --shiki-foreground: var(--syntax-plain, currentColor);
+  --shiki-background: transparent;
+  --shiki-default: var(--syntax-plain, currentColor);
+  --shiki-default-bg: transparent;
+
+  /* Tokens. */
+  --shiki-token-comment: var(--syntax-comment, color-mix(in oklab, currentColor 55%, transparent));
+  --shiki-token-keyword: var(--syntax-keyword, currentColor);
+  --shiki-token-string: var(--syntax-string, currentColor);
+  --shiki-token-string-expression: var(--syntax-string, currentColor);
+  --shiki-token-function: var(--syntax-function, currentColor);
+  --shiki-token-constant: var(--syntax-number, currentColor);
+  --shiki-token-parameter: var(--syntax-variable, currentColor);
+  --shiki-token-punctuation: var(--syntax-punctuation, color-mix(in oklab, currentColor 70%, transparent));
+  --shiki-token-link: var(--syntax-function, currentColor);
+}
+
+/* --------------------------------------------------------------------------
+   Line chrome for the MDX CodeBlock (src/components/mdx/code-block.tsx).
+   Lines are Shiki's `span.line` blocks. They bleed across the pre's padding
+   (negative margins) so highlight/diff fills reach the block edges.
+ * ------------------------------------------------------------------------ */
+
+[data-slot='code-block'] pre .line {
+  display: block;
+  position: relative;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+/* Shiki separates its block-level lines with "\n" text nodes; under
+   white-space: pre each one renders as an extra empty line (double spacing).
+   Collapse whitespace between the line blocks and keep it inside each line. */
+[data-slot='code-block'] pre code:has(> .line) {
+  white-space: normal;
+}
+[data-slot='code-block'] pre code:has(> .line) > .line {
+  white-space: pre;
+}
+[data-slot='code-block'] pre:is(.whitespace-pre-wrap, [data-wrap]) code:has(> .line) > .line,
+[data-slot='code-block'][data-wrap] pre code:has(> .line) > .line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* An empty source line must keep its 20px box. */
+[data-slot='code-block'] pre code:has(> .line) > .line:empty::after {
+  content: '\200b';
+}
+
+/* Highlighted lines: control fill, full bleed, 2px left marker. */
+[data-slot='code-block'] .line[data-highlighted-line] {
+  background: var(--control);
+  box-shadow: inset 2px 0 0 var(--fg-3);
+}
+
+/* Diff lines: green/red tint at ~12% + +/- gutter sign. */
+[data-slot='code-block'] .line[data-diff='add'] {
+  background: color-mix(in srgb, var(--c-green) 12%, transparent);
+}
+[data-slot='code-block'] .line[data-diff='remove'] {
+  background: color-mix(in srgb, var(--c-red) 12%, transparent);
+}
+[data-slot='code-block'] .line[data-diff='mark'] {
+  background: var(--control);
+  box-shadow: inset 2px 0 0 var(--fg-3);
+}
+
+[data-slot='code-block'] .line[data-diff]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+[data-slot='code-block'] .line[data-diff='add']::after {
+  content: '+';
+  color: var(--c-green);
+}
+[data-slot='code-block'] .line[data-diff='remove']::after {
+  content: '\2212'; /* − */
+  color: var(--c-red);
+}
+
+/* Line numbers (opt-in via `showLineNumbers` meta → data-line-numbers):
+   50px gutter, numbers fg-3 right-aligned. */
+[data-slot='code-block'][data-line-numbers] pre {
+  padding-left: 0;
+  counter-reset: shiki-line;
+}
+[data-slot='code-block'][data-line-numbers] .line {
+  padding-left: 50px;
+}
+[data-slot='code-block'][data-line-numbers] .line::before {
+  content: counter(shiki-line);
+  counter-increment: shiki-line;
+  position: absolute;
+  left: 0;
+  width: 34px;
+  text-align: right;
+  color: var(--fg-3);
+  opacity: 0.65;
+  pointer-events: none;
+}
+/* Diff sign sits right of the number gutter when both are on. */
+[data-slot='code-block'][data-line-numbers] .line[data-diff]::after {
+  left: 34px;
+}

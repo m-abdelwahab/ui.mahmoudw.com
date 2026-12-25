@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overlay-container",
+  "title": "Overlay Container",
+  "description": "Overlays must follow their trigger into fullscreen or a floating player window.",
+  "files": [
+    {
+      "path": "src/components/ui/overlay-container.ts",
+      "content": "import { createContext } from \"react\"\n\n// Overlays must follow their trigger into fullscreen or a floating player window.\nexport const OverlayContainer = createContext<HTMLElement | undefined>(undefined)\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/overlay-container.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

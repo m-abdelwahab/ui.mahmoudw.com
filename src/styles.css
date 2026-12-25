@@ -1,0 +1,168 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/noto-serif";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "./typeset.css";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Fonts — Geist is the UI sans; swapping UI font is a one-line change here */
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-noto-serif);
+
+  /* shadcn semantic color tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius scale is defined in ./styles/tokens.css (fixed px values, spec §2.6) */
+}
+
+/* Font family vars (fonts are imported at the top of this file) */
+:root {
+  --font-geist: 'Geist Variable', sans-serif;
+  --font-noto-serif: 'Noto Serif Variable', Georgia, serif;
+  --font-jetbrains-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+/* All design tokens (role tokens, shadcn mapping, legacy aliases, radius,
+   heights, type scale, elevation, motion) live in ./styles/tokens.css */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Links: UI chrome (nav, sidebar items, breadcrumbs, pagination) gets NO
+     underline. Prose links are styled by Typeset inside `.typeset` — this
+     lives in @layer base so the (unlayered) Typeset rules win. */
+  a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  /* Focus: neutral, keyboard-only, no glow (spec §3.4, accent removed) */
+  :focus-visible {
+    outline: 1px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  button,
+  a {
+    transition: background-color var(--dur-hover-out) ease,
+      color var(--dur-hover-out) ease, border-color var(--dur-hover-out) ease;
+  }
+
+  /* Inline code base. In @layer base so the MDX InlineCode component's
+     utilities (the inline-code recipe, §8.4) win where mapped. */
+  code {
+    font-family: var(--font-jetbrains-mono);
+    font-size: 0.9em;
+    border: 0.5px solid var(--line-chip);
+    background: var(--control);
+    border-radius: var(--radius-sm);
+    padding: 2px 6px;
+  }
+
+  pre code {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  /* Reading default stays 15px/24 (text-base); UI components use text-sm=13 */
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-ui); /* the density: base 450 */
+  letter-spacing: var(--tracking-body);
+  font-feature-settings: 'calt' 1, 'kern' 1; /* Geist: contextual alternates + kerning */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Inline code base styling moved into @layer base (above) so the MDX
+   InlineCode component's utilities can override it. */
+
+.page-wrap {
+  width: min(720px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* Text selection — neutral tint, flips with theme via --selection-bg */
+::selection {
+  background: var(--selection-bg);
+}
+
+/* Scrollbars — thin, token-coloured thumb (spec §2.8) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.typeset-docs {
+  --typeset-font-body: var(--font-geist);
+  --typeset-font-heading: var(--font-noto-serif);
+  --typeset-font-mono: var(--font-jetbrains-mono);
+  --typeset-size: 16px;
+  --typeset-leading: 1.75;
+  --typeset-flow: 1em;
+}

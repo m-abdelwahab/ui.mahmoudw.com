@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Kbd UI component.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/kbd.tsx",
+      "content": "import { cn } from \"cn\"\n\nexport type KbdTone = \"default\" | \"media\"\n\nfunction Kbd({\n  className,\n  tone = \"default\",\n  ...props\n}: React.ComponentProps<\"kbd\"> & { tone?: KbdTone }) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      data-tone={tone}\n      className={cn(\n        \"pointer-events-none inline-flex h-[17px] w-fit min-w-[18px] items-center justify-center gap-0.5 rounded-keycap border-[0.5px] px-1 text-2xs font-normal select-none [&_svg:not([class*='size-'])]:size-3\",\n        tone === \"media\"\n          ? \"border-on-solid-line bg-on-solid-fill text-on-solid\"\n          : \"border-line-chip bg-control text-fg-icon\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction KbdGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <kbd\n      data-slot=\"kbd-group\"\n      className={cn(\"inline-flex items-center gap-0.5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Kbd, KbdGroup }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/kbd.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,2093 @@
+[
+  {
+    "name": "media-player",
+    "title": "Media player",
+    "description": "Video and audio players with composable transport controls, timeline, captions, PiP and volume.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "@hugeicons/core-free-icons",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/badge.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/icon-button.json",
+      "https://ui.mahmoudw.com/r/overlay-container.json",
+      "https://ui.mahmoudw.com/r/spinner.json"
+    ],
+    "files": [
+      "src/components/ui/media-player/audio-player.tsx",
+      "src/components/ui/media-player/captions-button.tsx",
+      "src/components/ui/media-player/document-pip.tsx",
+      "src/components/ui/media-player/error-screen.tsx",
+      "src/components/ui/media-player/error.ts",
+      "src/components/ui/media-player/fullscreen-button.tsx",
+      "src/components/ui/media-player/idle.ts",
+      "src/components/ui/media-player/keyboard.ts",
+      "src/components/ui/media-player/media-player.tsx",
+      "src/components/ui/media-player/media-surface.tsx",
+      "src/components/ui/media-player/pip-button.tsx",
+      "src/components/ui/media-player/play-button.tsx",
+      "src/components/ui/media-player/playback-rate.tsx",
+      "src/components/ui/media-player/poster.tsx",
+      "src/components/ui/media-player/time-display.tsx",
+      "src/components/ui/media-player/time.ts",
+      "src/components/ui/media-player/timeline.tsx",
+      "src/components/ui/media-player/video-player.tsx",
+      "src/components/ui/media-player/volume-control.tsx"
+    ]
+  },
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "description": "Accordion UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/accordion.tsx"
+    ]
+  },
+  {
+    "name": "activity-heatmap",
+    "title": "Activity Heatmap",
+    "description": "Activity Heatmap UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/activity-heatmap.tsx"
+    ]
+  },
+  {
+    "name": "ai-image",
+    "title": "Ai Image",
+    "description": "Local sample image generator — deterministic SVG landscapes.",
+    "type": "registry:ui",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/ai-transform.json"
+    ],
+    "files": [
+      "src/components/ui/ai-image.ts"
+    ]
+  },
+  {
+    "name": "ai-prompt",
+    "title": "Ai Prompt",
+    "description": "AiPrompt — inline composer for the editor's \"Ask AI\" bubble entry.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/ai-transform.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/kbd.json"
+    ],
+    "files": [
+      "src/components/ui/ai-prompt.tsx"
+    ]
+  },
+  {
+    "name": "ai-response",
+    "title": "Ai Response",
+    "description": "AiResponse — preview panel for the inline AI flow.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/ai-transform.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/progress.json",
+      "https://ui.mahmoudw.com/r/spinner.json"
+    ],
+    "files": [
+      "src/components/ui/ai-response.tsx"
+    ]
+  },
+  {
+    "name": "ai-transform",
+    "title": "Ai Transform",
+    "description": "Sample AI — a local, deterministic stand-in for an inline writing model.",
+    "type": "registry:ui",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/ai-transform.ts"
+    ]
+  },
+  {
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "description": "Alert Dialog UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json"
+    ],
+    "files": [
+      "src/components/ui/alert-dialog.tsx"
+    ]
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "description": "Alert UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/alert.tsx"
+    ]
+  },
+  {
+    "name": "announcement",
+    "title": "Announcement",
+    "description": "Announcement UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/badge.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/announcement.tsx"
+    ]
+  },
+  {
+    "name": "attachment",
+    "title": "Attachment",
+    "description": "Attachment UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json"
+    ],
+    "files": [
+      "src/components/ui/attachment.tsx"
+    ]
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "description": "Avatar UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/avatar.tsx"
+    ]
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "description": "Badge UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/badge.tsx"
+    ]
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "description": "Breadcrumb UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/breadcrumb.tsx"
+    ]
+  },
+  {
+    "name": "bubble",
+    "title": "Bubble",
+    "description": "Bubble UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/bubble.tsx"
+    ]
+  },
+  {
+    "name": "button-group",
+    "title": "Button Group",
+    "description": "Button Group UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/separator.json"
+    ],
+    "files": [
+      "src/components/ui/button-group.tsx"
+    ]
+  },
+  {
+    "name": "button",
+    "title": "Button",
+    "description": "Button UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/button.tsx"
+    ]
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "description": "Calendar UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "react-day-picker"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/calendar.tsx"
+    ]
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "description": "Card UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/card.tsx"
+    ]
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "description": "Carousel UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "embla-carousel-react"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/carousel.tsx"
+    ]
+  },
+  {
+    "name": "chart",
+    "title": "Chart",
+    "description": "Format: { THEME_NAME: CSS_SELECTOR }",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "recharts"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/chart.tsx"
+    ]
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "description": "Checkbox UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/checkbox.tsx"
+    ]
+  },
+  {
+    "name": "code-block",
+    "title": "Code Block",
+    "description": "Shiki CSS-variables theme output (`var(--shiki-*)`) mapped onto the",
+    "type": "registry:ui",
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/tooltip.json"
+    ],
+    "files": [
+      "src/components/ui/code-block.tsx"
+    ]
+  },
+  {
+    "name": "collapsible",
+    "title": "Collapsible",
+    "description": "Collapsible UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/collapsible.tsx"
+    ]
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "description": "Combobox UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/input-group.json"
+    ],
+    "files": [
+      "src/components/ui/combobox.tsx"
+    ]
+  },
+  {
+    "name": "command",
+    "title": "Command",
+    "description": "Command UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cmdk",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/dialog.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/command.tsx"
+    ]
+  },
+  {
+    "name": "context-menu",
+    "title": "Context Menu",
+    "description": "Context Menu UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/menu-styles.json"
+    ],
+    "files": [
+      "src/components/ui/context-menu.tsx"
+    ]
+  },
+  {
+    "name": "cookie-consent",
+    "title": "Cookie Consent",
+    "description": "Cookie Consent UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/dialog.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/label.json",
+      "https://ui.mahmoudw.com/r/switch.json"
+    ],
+    "files": [
+      "src/components/ui/cookie-consent.tsx"
+    ]
+  },
+  {
+    "name": "countdown",
+    "title": "Countdown",
+    "description": "Countdown UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/countdown.tsx"
+    ]
+  },
+  {
+    "name": "date-picker",
+    "title": "Date Picker",
+    "description": "Date Picker UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "react-day-picker"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/calendar.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/popover.json"
+    ],
+    "files": [
+      "src/components/ui/date-picker.tsx"
+    ]
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "description": "Dialog UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/dialog.tsx"
+    ]
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "description": "Dropdown Menu UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/menu-styles.json",
+      "https://ui.mahmoudw.com/r/overlay-container.json"
+    ],
+    "files": [
+      "src/components/ui/dropdown-menu.tsx"
+    ]
+  },
+  {
+    "name": "empty",
+    "title": "Empty",
+    "description": "Empty UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/empty.tsx"
+    ]
+  },
+  {
+    "name": "field",
+    "title": "Field",
+    "description": "Field UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/label.json",
+      "https://ui.mahmoudw.com/r/separator.json"
+    ],
+    "files": [
+      "src/components/ui/field.tsx"
+    ]
+  },
+  {
+    "name": "filter-chip",
+    "title": "Filter Chip",
+    "description": "Filter Chip UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/filter-chip.tsx"
+    ]
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover Card",
+    "description": "Hover Card UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/hover-card.tsx"
+    ]
+  },
+  {
+    "name": "icon-button",
+    "title": "Icon Button",
+    "description": "Icon Button UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/tooltip.json"
+    ],
+    "files": [
+      "src/components/ui/icon-button.tsx"
+    ]
+  },
+  {
+    "name": "image-compare",
+    "title": "Image Compare",
+    "description": "Image Compare UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/image-compare.tsx"
+    ]
+  },
+  {
+    "name": "image-gallery",
+    "title": "Image Gallery",
+    "description": "Image Gallery UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/lightbox.json",
+      "https://ui.mahmoudw.com/r/media-logic.json"
+    ],
+    "files": [
+      "src/components/ui/image-gallery.tsx"
+    ]
+  },
+  {
+    "name": "image-generation",
+    "title": "Image Generation",
+    "description": "ImageGeneration — the /image card, adapted from Kobra's Image Generation.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/ai-image.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/input.json",
+      "https://ui.mahmoudw.com/r/spinner.json"
+    ],
+    "files": [
+      "src/components/ui/image-generation.tsx"
+    ]
+  },
+  {
+    "name": "input-group",
+    "title": "Input Group",
+    "description": "Input Group UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/input.json",
+      "https://ui.mahmoudw.com/r/textarea.json"
+    ],
+    "files": [
+      "src/components/ui/input-group.tsx"
+    ]
+  },
+  {
+    "name": "input-otp",
+    "title": "Input Otp",
+    "description": "Input Otp UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "input-otp"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/input-otp.tsx"
+    ]
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "description": "Input UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/input.tsx"
+    ]
+  },
+  {
+    "name": "joystick",
+    "title": "Joystick",
+    "description": "Joystick UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/joystick.tsx"
+    ]
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "description": "Kbd UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/kbd.tsx"
+    ]
+  },
+  {
+    "name": "label",
+    "title": "Label",
+    "description": "Label UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/label.tsx"
+    ]
+  },
+  {
+    "name": "lightbox",
+    "title": "Lightbox",
+    "description": "Lightbox UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/media-logic.json"
+    ],
+    "files": [
+      "src/components/ui/lightbox.tsx"
+    ]
+  },
+  {
+    "name": "link",
+    "title": "Link",
+    "description": "Link UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/link.tsx"
+    ]
+  },
+  {
+    "name": "marker",
+    "title": "Marker",
+    "description": "Marker UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/marker.tsx"
+    ]
+  },
+  {
+    "name": "media-logic",
+    "title": "Media Logic",
+    "description": "Pure helpers shared by the image gallery and the lightbox.",
+    "type": "registry:ui",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/media-logic.ts"
+    ]
+  },
+  {
+    "name": "menu-styles",
+    "title": "Menu Styles",
+    "description": "Menu Styles UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/menu-styles.ts"
+    ]
+  },
+  {
+    "name": "mermaid",
+    "title": "Mermaid",
+    "description": "Mermaid UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/code-block.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/icon-button.json",
+      "https://ui.mahmoudw.com/r/mermaid-render.json"
+    ],
+    "files": [
+      "src/components/ui/mermaid.tsx"
+    ]
+  },
+  {
+    "name": "message-scroller",
+    "title": "Message Scroller",
+    "description": "Message Scroller UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@shadcn/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/message-scroller.tsx"
+    ]
+  },
+  {
+    "name": "message",
+    "title": "Message",
+    "description": "Message UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/message.tsx"
+    ]
+  },
+  {
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "description": "Navigation Menu UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/navigation-menu.tsx"
+    ]
+  },
+  {
+    "name": "overlay-container",
+    "title": "Overlay Container",
+    "description": "Overlays must follow their trigger into fullscreen or a floating player window.",
+    "type": "registry:ui",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/overlay-container.ts"
+    ]
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "description": "Pagination UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/pagination.tsx"
+    ]
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "description": "Popover UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/popover.tsx"
+    ]
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "description": "Progress UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/progress.tsx"
+    ]
+  },
+  {
+    "name": "qr-code",
+    "title": "Qr Code",
+    "description": "QR code — rendering approach adapted from Spell UI's QR Code",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "uqr"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/qr-code.tsx"
+    ]
+  },
+  {
+    "name": "questionnaire",
+    "title": "Questionnaire",
+    "description": "Questionnaire UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@shadcn/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/kbd.json"
+    ],
+    "files": [
+      "src/components/ui/questionnaire.tsx"
+    ]
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "description": "Radio Group UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/radio-group.tsx"
+    ]
+  },
+  {
+    "name": "resizable",
+    "title": "Resizable",
+    "description": "Resizable UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "react-resizable-panels"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/resizable.tsx"
+    ]
+  },
+  {
+    "name": "reticle",
+    "title": "Reticle",
+    "description": "Reticle UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/reticle.tsx"
+    ]
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll Area",
+    "description": "Scroll Area UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/use-touch-primary.json"
+    ],
+    "files": [
+      "src/components/ui/scroll-area.tsx"
+    ]
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "description": "Select UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/select.tsx"
+    ]
+  },
+  {
+    "name": "separator",
+    "title": "Separator",
+    "description": "Separator UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/separator.tsx"
+    ]
+  },
+  {
+    "name": "sheet",
+    "title": "Sheet",
+    "description": "Sheet UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/sheet.tsx"
+    ]
+  },
+  {
+    "name": "signature-pad",
+    "title": "Signature Pad",
+    "description": "Signature pad — adapted behaviour from Spell UI's Signature",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/input.json",
+      "https://ui.mahmoudw.com/r/toggle-group.json"
+    ],
+    "files": [
+      "src/components/ui/signature-pad.tsx"
+    ]
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "description": "Skeleton UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/skeleton.tsx"
+    ]
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "description": "Slider UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/slider.tsx"
+    ]
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "description": "Spinner UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/spinner.tsx"
+    ]
+  },
+  {
+    "name": "stepper",
+    "title": "Stepper",
+    "description": "Stepper UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn",
+      "motion"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/stepper.tsx"
+    ]
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "description": "Switch UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/switch.tsx"
+    ]
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "description": "Table UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/table.tsx"
+    ]
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "description": "Tabs UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/tabs.tsx"
+    ]
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "description": "Textarea UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/textarea.tsx"
+    ]
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "description": "Toast UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/toast.tsx"
+    ]
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "description": "Toggle Group UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/toggle.json"
+    ],
+    "files": [
+      "src/components/ui/toggle-group.tsx"
+    ]
+  },
+  {
+    "name": "toggle",
+    "title": "Toggle",
+    "description": "Toggle UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "class-variance-authority",
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/toggle.tsx"
+    ]
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "description": "Tooltip UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "@base-ui/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/overlay-container.json"
+    ],
+    "files": [
+      "src/components/ui/tooltip.tsx"
+    ]
+  },
+  {
+    "name": "trace",
+    "title": "Trace",
+    "description": "Trace UI component.",
+    "type": "registry:ui",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/collapsible.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/ui/trace.tsx"
+    ]
+  },
+  {
+    "name": "tweet-card",
+    "title": "Tweet Card",
+    "description": "Tweet card — anatomy and states adapted from Spell UI's Tweet",
+    "type": "registry:ui",
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/avatar.json",
+      "https://ui.mahmoudw.com/r/empty.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/skeleton.json"
+    ],
+    "files": [
+      "src/components/ui/tweet-card.tsx"
+    ]
+  },
+  {
+    "name": "app-shell",
+    "title": "App Shell",
+    "description": "App Shell app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/sheet.json"
+    ],
+    "files": [
+      "src/components/app/app-shell.tsx"
+    ]
+  },
+  {
+    "name": "board-card",
+    "title": "Board Card",
+    "description": "Board Card app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/date.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/due-chip.json",
+      "https://ui.mahmoudw.com/r/identifier-text.json",
+      "https://ui.mahmoudw.com/r/issue-avatar.json",
+      "https://ui.mahmoudw.com/r/label-chip.json",
+      "https://ui.mahmoudw.com/r/status-icon.json"
+    ],
+    "files": [
+      "src/components/app/board-card.tsx"
+    ]
+  },
+  {
+    "name": "board-column",
+    "title": "Board Column",
+    "description": "Board Column app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/board-card.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/status-icon.json"
+    ],
+    "files": [
+      "src/components/app/board-column.tsx"
+    ]
+  },
+  {
+    "name": "board",
+    "title": "Board",
+    "description": "Board app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/board-column.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json"
+    ],
+    "files": [
+      "src/components/app/board.tsx"
+    ]
+  },
+  {
+    "name": "command-menu",
+    "title": "Command Menu",
+    "description": "Command Menu app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cmdk",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/command.json",
+      "https://ui.mahmoudw.com/r/demo-commands.json",
+      "https://ui.mahmoudw.com/r/dialog.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/kbd.json"
+    ],
+    "files": [
+      "src/components/app/command-menu.tsx"
+    ]
+  },
+  {
+    "name": "confirm-dialog",
+    "title": "Confirm Dialog",
+    "description": "Confirm Dialog app composition.",
+    "type": "registry:component",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/alert-dialog.json"
+    ],
+    "files": [
+      "src/components/app/confirm-dialog.tsx"
+    ]
+  },
+  {
+    "name": "date",
+    "title": "Date",
+    "description": "Date app composition.",
+    "type": "registry:component",
+    "dependencies": [],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json"
+    ],
+    "files": [
+      "src/components/app/date.ts"
+    ]
+  },
+  {
+    "name": "display-options",
+    "title": "Display Options",
+    "description": "Display Options app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/popover.json",
+      "https://ui.mahmoudw.com/r/select.json",
+      "https://ui.mahmoudw.com/r/toggle.json",
+      "https://ui.mahmoudw.com/r/toggle-group.json"
+    ],
+    "files": [
+      "src/components/app/display-options.tsx"
+    ]
+  },
+  {
+    "name": "due-chip",
+    "title": "Due Chip",
+    "description": "Due Chip app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/date.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/app/due-chip.tsx"
+    ]
+  },
+  {
+    "name": "empty-states",
+    "title": "Empty States",
+    "description": "Empty States app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/empty.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/kbd.json"
+    ],
+    "files": [
+      "src/components/app/empty-states.tsx"
+    ]
+  },
+  {
+    "name": "glyph-paths",
+    "title": "Glyph Paths",
+    "description": "Glyph Paths app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "@hugeicons/react"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/app/glyph-paths.tsx"
+    ]
+  },
+  {
+    "name": "group-header",
+    "title": "Group Header",
+    "description": "Group Header app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/app/group-header.tsx"
+    ]
+  },
+  {
+    "name": "identifier-text",
+    "title": "Identifier Text",
+    "description": "Identifier Text app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/app/identifier-text.tsx"
+    ]
+  },
+  {
+    "name": "inbox",
+    "title": "Inbox",
+    "description": "Inbox app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/demo-workspace.json",
+      "https://ui.mahmoudw.com/r/empty-states.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/priority-icon.json",
+      "https://ui.mahmoudw.com/r/selection.json",
+      "https://ui.mahmoudw.com/r/split-view.json",
+      "https://ui.mahmoudw.com/r/status-icon.json"
+    ],
+    "files": [
+      "src/components/app/inbox.tsx"
+    ]
+  },
+  {
+    "name": "issue-avatar",
+    "title": "Issue Avatar",
+    "description": "Issue Avatar app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json"
+    ],
+    "files": [
+      "src/components/app/issue-avatar.tsx"
+    ]
+  },
+  {
+    "name": "issue-list",
+    "title": "Issue List",
+    "description": "Issue List app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/group-header.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/issue-row.json",
+      "https://ui.mahmoudw.com/r/kbd.json",
+      "https://ui.mahmoudw.com/r/selection.json"
+    ],
+    "files": [
+      "src/components/app/issue-list.tsx"
+    ]
+  },
+  {
+    "name": "issue-row",
+    "title": "Issue Row",
+    "description": "Issue Row app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/checkbox.json",
+      "https://ui.mahmoudw.com/r/date.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/due-chip.json",
+      "https://ui.mahmoudw.com/r/identifier-text.json",
+      "https://ui.mahmoudw.com/r/issue-avatar.json",
+      "https://ui.mahmoudw.com/r/label-chip.json",
+      "https://ui.mahmoudw.com/r/priority-icon.json",
+      "https://ui.mahmoudw.com/r/status-icon.json"
+    ],
+    "files": [
+      "src/components/app/issue-row.tsx"
+    ]
+  },
+  {
+    "name": "label-chip",
+    "title": "Label Chip",
+    "description": "Label Chip app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json"
+    ],
+    "files": [
+      "src/components/app/label-chip.tsx"
+    ]
+  },
+  {
+    "name": "nav-sidebar",
+    "title": "Nav Sidebar",
+    "description": "Nav Sidebar app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/collapsible.json",
+      "https://ui.mahmoudw.com/r/demo-workspace.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/app/nav-sidebar.tsx"
+    ]
+  },
+  {
+    "name": "page-header",
+    "title": "Page Header",
+    "description": "Page Header app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/app-shell.json",
+      "https://ui.mahmoudw.com/r/breadcrumb.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json"
+    ],
+    "files": [
+      "src/components/app/page-header.tsx"
+    ]
+  },
+  {
+    "name": "priority-icon",
+    "title": "Priority Icon",
+    "description": "Priority Icon app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/glyph-paths.json"
+    ],
+    "files": [
+      "src/components/app/priority-icon.tsx"
+    ]
+  },
+  {
+    "name": "properties-rail",
+    "title": "Properties Rail",
+    "description": "Properties Rail app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/date.json",
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/issue-avatar.json",
+      "https://ui.mahmoudw.com/r/label-chip.json",
+      "https://ui.mahmoudw.com/r/priority-icon.json",
+      "https://ui.mahmoudw.com/r/property-pill.json",
+      "https://ui.mahmoudw.com/r/status-icon.json"
+    ],
+    "files": [
+      "src/components/app/properties-rail.tsx"
+    ]
+  },
+  {
+    "name": "property-pill",
+    "title": "Property Pill",
+    "description": "Property Pill app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/app/property-pill.tsx"
+    ]
+  },
+  {
+    "name": "reminder",
+    "title": "Reminder",
+    "description": "Reminder app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cmdk",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/calendar.json",
+      "https://ui.mahmoudw.com/r/command-menu.json",
+      "https://ui.mahmoudw.com/r/dialog.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/popover.json",
+      "https://ui.mahmoudw.com/r/toast.json"
+    ],
+    "files": [
+      "src/components/app/reminder.tsx"
+    ]
+  },
+  {
+    "name": "settings",
+    "title": "Settings",
+    "description": "Settings app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/input.json"
+    ],
+    "files": [
+      "src/components/app/settings.tsx"
+    ]
+  },
+  {
+    "name": "split-view",
+    "title": "Split View",
+    "description": "Split View app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/app/split-view.tsx"
+    ]
+  },
+  {
+    "name": "status-icon",
+    "title": "Status Icon",
+    "description": "Status Icon app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react",
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/demo-issues.json",
+      "https://ui.mahmoudw.com/r/glyph-paths.json"
+    ],
+    "files": [
+      "src/components/app/status-icon.tsx"
+    ]
+  },
+  {
+    "name": "workflow-model",
+    "title": "Workflow Model",
+    "description": "Workflow builder model — pure layout, validation and library logic.",
+    "type": "registry:component",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/components/app/workflow-model.ts"
+    ]
+  },
+  {
+    "name": "workflow",
+    "title": "Workflow",
+    "description": "Workflow app composition.",
+    "type": "registry:component",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [
+      "https://ui.mahmoudw.com/r/badge.json",
+      "https://ui.mahmoudw.com/r/button.json",
+      "https://ui.mahmoudw.com/r/confirm-dialog.json",
+      "https://ui.mahmoudw.com/r/dropdown-menu.json",
+      "https://ui.mahmoudw.com/r/icon.json",
+      "https://ui.mahmoudw.com/r/input.json",
+      "https://ui.mahmoudw.com/r/kbd.json",
+      "https://ui.mahmoudw.com/r/scroll-area.json",
+      "https://ui.mahmoudw.com/r/select.json",
+      "https://ui.mahmoudw.com/r/separator.json",
+      "https://ui.mahmoudw.com/r/switch.json",
+      "https://ui.mahmoudw.com/r/toggle-group.json",
+      "https://ui.mahmoudw.com/r/workflow-model.json"
+    ],
+    "files": [
+      "src/components/app/workflow.tsx"
+    ]
+  },
+  {
+    "name": "icon",
+    "title": "Icon",
+    "description": "Hugeicons stroke-rounded icon set mapped onto one 24x24 grid at 12/14/16/20px.",
+    "type": "registry:component",
+    "dependencies": [
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/icons/icon.tsx"
+    ]
+  },
+  {
+    "name": "utils",
+    "title": "Utils",
+    "description": "The cn() class-name merge helper.",
+    "type": "registry:lib",
+    "dependencies": [
+      "cn"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/lib/utils.ts"
+    ]
+  },
+  {
+    "name": "selection",
+    "title": "Selection",
+    "description": "Selection helpers used by the bulk selection and list-row components.",
+    "type": "registry:lib",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/lib/selection.ts"
+    ]
+  },
+  {
+    "name": "mermaid-render",
+    "title": "Mermaid renderer",
+    "description": "Zero-dependency Mermaid renderer themed through the design tokens.",
+    "type": "registry:lib",
+    "dependencies": [
+      "pele"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/lib/mermaid/render.ts",
+      "src/lib/mermaid/theme.ts"
+    ]
+  },
+  {
+    "name": "use-touch-primary",
+    "title": "useTouchPrimary",
+    "description": "Pointer media hook used by the scroll area.",
+    "type": "registry:hook",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/hooks/use-touch-primary.ts"
+    ]
+  },
+  {
+    "name": "demo-issues",
+    "title": "Sample issues",
+    "description": "Issue, project, label and status sample types and records used by app compositions.",
+    "type": "registry:lib",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/demo/issues.ts"
+    ]
+  },
+  {
+    "name": "demo-commands",
+    "title": "Sample commands",
+    "description": "Command groups used by the command menu and reminders compositions.",
+    "type": "registry:lib",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/demo/commands.ts"
+    ]
+  },
+  {
+    "name": "demo-workspace",
+    "title": "Sample workspace",
+    "description": "Teams, projects, users and issue collections used by the app shell and inbox.",
+    "type": "registry:lib",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/demo/workspace.ts"
+    ]
+  },
+  {
+    "name": "tokens",
+    "title": "Design tokens",
+    "description": "Radix Slate + Indigo colour roles, radius, type, spacing, elevation and motion tokens with light and dark themes.",
+    "type": "registry:style",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      "src/styles/tokens.css"
+    ]
+  },
+  {
+    "name": "all",
+    "title": "Everything",
+    "description": "Every component, app composition, icon, helper and the token layer in one install.",
+    "type": "registry:block",
+    "dependencies": [
+      "@base-ui/react",
+      "@hugeicons/core-free-icons",
+      "@hugeicons/react",
+      "@shadcn/react",
+      "class-variance-authority",
+      "cmdk",
+      "cn",
+      "embla-carousel-react",
+      "input-otp",
+      "motion",
+      "pele",
+      "react-day-picker",
+      "react-resizable-panels",
+      "recharts",
+      "uqr"
+    ],
+    "registryDependencies": [],
+    "files": [
+      "src/components/ui/media-player/audio-player.tsx",
+      "src/components/ui/media-player/captions-button.tsx",
+      "src/components/ui/media-player/document-pip.tsx",
+      "src/components/ui/media-player/error-screen.tsx",
+      "src/components/ui/media-player/error.ts",
+      "src/components/ui/media-player/fullscreen-button.tsx",
+      "src/components/ui/media-player/idle.ts",
+      "src/components/ui/media-player/keyboard.ts",
+      "src/components/ui/media-player/media-player.tsx",
+      "src/components/ui/media-player/media-surface.tsx",
+      "src/components/ui/media-player/pip-button.tsx",
+      "src/components/ui/media-player/play-button.tsx",
+      "src/components/ui/media-player/playback-rate.tsx",
+      "src/components/ui/media-player/poster.tsx",
+      "src/components/ui/media-player/time-display.tsx",
+      "src/components/ui/media-player/time.ts",
+      "src/components/ui/media-player/timeline.tsx",
+      "src/components/ui/media-player/video-player.tsx",
+      "src/components/ui/media-player/volume-control.tsx",
+      "src/components/ui/accordion.tsx",
+      "src/components/ui/activity-heatmap.tsx",
+      "src/components/ui/ai-image.ts",
+      "src/components/ui/ai-prompt.tsx",
+      "src/components/ui/ai-response.tsx",
+      "src/components/ui/ai-transform.ts",
+      "src/components/ui/alert-dialog.tsx",
+      "src/components/ui/alert.tsx",
+      "src/components/ui/announcement.tsx",
+      "src/components/ui/attachment.tsx",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/breadcrumb.tsx",
+      "src/components/ui/bubble.tsx",
+      "src/components/ui/button-group.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/chart.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/code-block.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/components/ui/combobox.tsx",
+      "src/components/ui/command.tsx",
+      "src/components/ui/context-menu.tsx",
+      "src/components/ui/cookie-consent.tsx",
+      "src/components/ui/countdown.tsx",
+      "src/components/ui/date-picker.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/empty.tsx",
+      "src/components/ui/field.tsx",
+      "src/components/ui/filter-chip.tsx",
+      "src/components/ui/hover-card.tsx",
+      "src/components/ui/icon-button.tsx",
+      "src/components/ui/image-compare.tsx",
+      "src/components/ui/image-gallery.tsx",
+      "src/components/ui/image-generation.tsx",
+      "src/components/ui/input-group.tsx",
+      "src/components/ui/input-otp.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/joystick.tsx",
+      "src/components/ui/kbd.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/lightbox.tsx",
+      "src/components/ui/link.tsx",
+      "src/components/ui/marker.tsx",
+      "src/components/ui/media-logic.ts",
+      "src/components/ui/menu-styles.ts",
+      "src/components/ui/mermaid.tsx",
+      "src/components/ui/message-scroller.tsx",
+      "src/components/ui/message.tsx",
+      "src/components/ui/navigation-menu.tsx",
+      "src/components/ui/overlay-container.ts",
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/progress.tsx",
+      "src/components/ui/qr-code.tsx",
+      "src/components/ui/questionnaire.tsx",
+      "src/components/ui/radio-group.tsx",
+      "src/components/ui/resizable.tsx",
+      "src/components/ui/reticle.tsx",
+      "src/components/ui/scroll-area.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/separator.tsx",
+      "src/components/ui/sheet.tsx",
+      "src/components/ui/signature-pad.tsx",
+      "src/components/ui/skeleton.tsx",
+      "src/components/ui/slider.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/stepper.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toast.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/components/ui/toggle.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/components/ui/trace.tsx",
+      "src/components/ui/tweet-card.tsx",
+      "src/components/app/app-shell.tsx",
+      "src/components/app/board-card.tsx",
+      "src/components/app/board-column.tsx",
+      "src/components/app/board.tsx",
+      "src/components/app/command-menu.tsx",
+      "src/components/app/confirm-dialog.tsx",
+      "src/components/app/date.ts",
+      "src/components/app/display-options.tsx",
+      "src/components/app/due-chip.tsx",
+      "src/components/app/empty-states.tsx",
+      "src/components/app/glyph-paths.tsx",
+      "src/components/app/group-header.tsx",
+      "src/components/app/identifier-text.tsx",
+      "src/components/app/inbox.tsx",
+      "src/components/app/issue-avatar.tsx",
+      "src/components/app/issue-list.tsx",
+      "src/components/app/issue-row.tsx",
+      "src/components/app/label-chip.tsx",
+      "src/components/app/nav-sidebar.tsx",
+      "src/components/app/page-header.tsx",
+      "src/components/app/priority-icon.tsx",
+      "src/components/app/properties-rail.tsx",
+      "src/components/app/property-pill.tsx",
+      "src/components/app/reminder.tsx",
+      "src/components/app/settings.tsx",
+      "src/components/app/split-view.tsx",
+      "src/components/app/status-icon.tsx",
+      "src/components/app/workflow-model.ts",
+      "src/components/app/workflow.tsx",
+      "src/components/icons/icon.tsx",
+      "src/lib/utils.ts",
+      "src/lib/selection.ts",
+      "src/lib/mermaid/render.ts",
+      "src/lib/mermaid/theme.ts",
+      "src/hooks/use-touch-primary.ts",
+      "src/demo/issues.ts",
+      "src/demo/commands.ts",
+      "src/demo/workspace.ts",
+      "src/styles/tokens.css"
+    ]
+  }
+]

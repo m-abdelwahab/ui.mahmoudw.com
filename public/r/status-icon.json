@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-icon",
+  "title": "Status Icon",
+  "description": "Status Icon app composition.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/demo-issues.json",
+    "https://ui.mahmoudw.com/r/glyph-paths.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/status-icon.tsx",
+      "content": "import type { IconSvgElement } from \"@hugeicons/react\"\nimport {\n  CancelSquareIcon,\n  CheckmarkSquare02Icon,\n  Copy01Icon,\n  SquareDashedIcon,\n  SquareDotIcon,\n  SquareIcon,\n} from \"@hugeicons/core-free-icons\"\nimport { useId } from \"react\"\n\nimport { cn } from \"cn\"\n\nimport type { IssueStatus } from \"#/demo/issues\"\nimport { GlyphPaths } from \"./glyph-paths\"\n\n/**\n * Status glyphs: Hugeicons free (stroke-rounded) *Square* variants, so the\n * family reads as rounded squares rather than circles.\n *\n * - backlog      dashed square\n * - todo         empty square\n * - in-progress  square with the right half filled\n * - in-review    square with three quarters filled\n * - done         square + check\n * - canceled     square + x\n * - duplicate    two overlapping squares\n * - triage       square + centre dot\n */\nexport const statusGlyphIcons: Record<IssueStatus, IconSvgElement> = {\n  backlog: SquareDashedIcon,\n  todo: SquareIcon,\n  \"in-progress\": SquareIcon,\n  \"in-review\": SquareIcon,\n  done: CheckmarkSquare02Icon,\n  canceled: CancelSquareIcon,\n  duplicate: Copy01Icon,\n  triage: SquareDotIcon,\n}\n\n/**\n * Status colours from the content palette (tokens.css `--status-*`).\n *\n * The status colours keep the same hexes in both themes but darkens the todo ring stroke\n * in light, where `--status-todo` (#e2e2e2) is invisible on the white panel:\n * mix it ~18% toward fg-1 in light (≈ the backlog grey), keep the raw colour\n * in dark. In Review uses the cyan content colour, Triage the urgent orange.\n */\nexport const statusColor: Record<IssueStatus, string> = {\n  backlog: \"var(--status-backlog)\",\n  todo: `light-dark(color-mix(in oklab, var(--status-todo) 82%, var(--fg-1)), var(--status-todo))`,\n  \"in-progress\": \"var(--status-in-progress)\",\n  \"in-review\": \"var(--c-cyan)\",\n  done: \"var(--status-done)\",\n  canceled: \"var(--status-canceled)\",\n  duplicate: \"var(--status-canceled)\",\n  triage: \"var(--priority-urgent)\",\n}\n\n/** Inner square for the progress fill: 2.25 units inside the 2.5 path edge. */\nconst FILL_INSET = 4.75\nconst FILL_SIDE = 14.5\nconst FILL_RADIUS = 0.9\n\n/**\n * Draw one status glyph. In Progress / In Review keep Hugeicons' square frame\n * and place a solid partial fill inside it, clipped to the icon's inner square\n * (matching its corner radius) — no pie, no circle.\n */\nexport function StatusGlyphPaths({ status }: { status: IssueStatus }) {\n  const clipId = `status-fill-${useId().replace(/[^a-zA-Z0-9_-]/g, \"\")}`\n\n  if (status !== \"in-progress\" && status !== \"in-review\") {\n    return <GlyphPaths icon={statusGlyphIcons[status]} />\n  }\n\n  return (\n    <>\n      <defs>\n        <clipPath id={clipId}>\n          <rect\n            x={FILL_INSET}\n            y={FILL_INSET}\n            width={FILL_SIDE}\n            height={FILL_SIDE}\n            rx={FILL_RADIUS}\n          />\n        </clipPath>\n      </defs>\n      <GlyphPaths icon={statusGlyphIcons[status]} />\n      <g clipPath={`url(#${clipId})`} fill=\"currentColor\">\n        {/* Right half, then the bottom-left quarter for In Review's 3/4. */}\n        <rect x=\"12\" y={FILL_INSET} width=\"7.25\" height={FILL_SIDE} />\n        {status === \"in-review\" ? (\n          <rect x={FILL_INSET} y=\"12\" width=\"7.25\" height=\"7.25\" />\n        ) : null}\n      </g>\n    </>\n  )\n}\n\nexport interface StatusIconProps {\n  status: IssueStatus\n  className?: string\n}\n\n/** 14px status glyph (Hugeicons square family, status colours). */\nexport function StatusIcon({ status, className }: StatusIconProps) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      role=\"img\"\n      aria-label={status}\n      className={cn(\"size-3.5 shrink-0\", className)}\n      style={{ color: statusColor[status] }}\n    >\n      <StatusGlyphPaths status={status} />\n    </svg>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/status-icon.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

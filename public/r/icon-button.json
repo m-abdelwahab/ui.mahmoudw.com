@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "title": "Icon Button",
+  "description": "Icon Button UI component.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/button.json",
+    "https://ui.mahmoudw.com/r/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/icon-button.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"#/components/ui/button.tsx\"\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipTrigger,\n} from \"#/components/ui/tooltip.tsx\"\n\nconst iconButtonSizes = {\n  // 24\n  sm: \"icon-sm\",\n  // 28 (the default control)\n  default: \"icon\",\n  // 32\n  lg: \"icon-lg\",\n} as const\n\ntype IconButtonSize = keyof typeof iconButtonSizes\n\nexport type IconButtonProps = Omit<\n  React.ComponentProps<typeof Button>,\n  \"size\" | \"children\" | \"aria-label\"\n> & {\n  /** Required: an icon-only control has no visible text. */\n  \"aria-label\": string\n  /** 24 / 28 / 32, square. The glyph stays 14px at every size. */\n  size?: IconButtonSize\n  /** A toggle: sets aria-pressed and the selected fill. */\n  selected?: boolean\n  /** Tooltip text. Defaults to the accessible name; `false` renders no tooltip. */\n  tooltip?: React.ReactNode | false\n  tooltipSide?: React.ComponentProps<typeof TooltipContent>[\"side\"]\n  children: React.ReactNode\n}\n\n/**\n * Thin alias for `<Button size=\"icon\" />`. Kept so existing imports keep\n * working; new code should use Button's icon sizes directly. It adds the\n * tooltip pattern (440ms delay at the app root, 0ms close) and the `selected`\n * toggle state on top of the square 24/28/32 Button.\n */\nfunction IconButton({\n  className,\n  variant = \"ghost\",\n  size = \"default\",\n  selected,\n  tooltip,\n  tooltipSide = \"top\",\n  children,\n  ...props\n}: IconButtonProps) {\n  const button = (\n    <Button\n      data-slot=\"icon-button\"\n      data-size={size}\n      data-selected={selected || undefined}\n      {...(selected === undefined ? {} : { \"aria-pressed\": selected })}\n      variant={variant}\n      size={iconButtonSizes[size]}\n      className={cn(\n        \"relative aria-pressed:bg-selected aria-pressed:text-fg-1 aria-pressed:hover:bg-selected\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </Button>\n  )\n\n  if (tooltip === false) return button\n\n  return (\n    <Tooltip>\n      <TooltipTrigger render={button} />\n      <TooltipContent side={tooltipSide}>\n        {tooltip ?? props[\"aria-label\"]}\n      </TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport { IconButton, iconButtonSizes }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/icon-button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

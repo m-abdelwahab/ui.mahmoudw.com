@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "priority-icon",
+  "title": "Priority Icon",
+  "description": "Priority Icon app composition.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "https://ui.mahmoudw.com/r/demo-issues.json",
+    "https://ui.mahmoudw.com/r/glyph-paths.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/app/priority-icon.tsx",
+      "content": "import type { IconSvgElement } from \"@hugeicons/react\"\nimport {\n  AlertSquareIcon,\n  SquareArrowUp02Icon,\n  SquareArrowUpDoubleIcon,\n  SquareChevronUpIcon,\n  SquareMinusIcon,\n} from \"@hugeicons/core-free-icons\"\n\nimport { cn } from \"cn\"\n\nimport type { IssuePriority } from \"#/demo/issues\"\nimport { GlyphPaths } from \"./glyph-paths\"\n\n/**\n * Priority glyphs: Hugeicons free (stroke-rounded) *Square* variants.\n *\n * - none    square + dash\n * - low     square + one chevron\n * - medium  square + arrow\n * - high    square + double chevron\n * - urgent  square + exclamation\n */\nexport const priorityGlyphIcons: Record<IssuePriority, IconSvgElement> = {\n  none: SquareMinusIcon,\n  low: SquareChevronUpIcon,\n  medium: SquareArrowUp02Icon,\n  high: SquareArrowUpDoubleIcon,\n  urgent: AlertSquareIcon,\n}\n\n/** Priority colours from the content palette (tokens.css `--priority-*`). */\nexport const priorityColor: Record<IssuePriority, string> = {\n  none: \"var(--priority-bar-off)\",\n  low: \"var(--priority-bar-on)\",\n  medium: \"var(--priority-bar-on)\",\n  high: \"var(--priority-bar-on)\",\n  urgent: \"var(--priority-urgent)\",\n}\n\n/** Draw one priority glyph (24x24 grid, currentColor). */\nexport function PriorityGlyphPaths({ priority }: { priority: IssuePriority }) {\n  return <GlyphPaths icon={priorityGlyphIcons[priority]} />\n}\n\nexport interface PriorityIconProps {\n  priority: IssuePriority\n  className?: string\n}\n\n/** 16px priority glyph (Hugeicons square family priority colours). */\nexport function PriorityIcon({ priority, className }: PriorityIconProps) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      role=\"img\"\n      aria-label={priority}\n      className={cn(\"size-4 shrink-0\", className)}\n      style={{ color: priorityColor[priority] }}\n    >\n      <PriorityGlyphPaths priority={priority} />\n    </svg>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "src/components/app/priority-icon.tsx"
+    }
+  ],
+  "type": "registry:component"
+}
